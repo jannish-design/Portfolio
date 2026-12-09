@@ -243,53 +243,259 @@
   .plan-line:last-child{ border:0; }
   .plan-line em{ font-style:normal; color:var(--accent-2); font-family:'Space Mono',monospace; font-size:12px; }
   @media(max-width:800px){ .hub-grid{ grid-template-columns:1fr 1fr; } .hub-row{ grid-template-columns:1fr; } }
+
+  /* ===== Redesign: Kapitel-Navigation ===== */
+  .hero.v2{ min-height:auto; padding:70px 5% 40px; }
+  .hero-chips{ display:flex; gap:10px; flex-wrap:wrap; margin-top:24px; }
+  .chip{ border:1px solid var(--line); background:var(--panel); border-radius:100px; padding:7px 14px; font-size:12.5px; color:var(--paper); font-weight:600; }
+  .chip i{ font-style:normal; color:var(--accent-2); font-family:'Space Mono',monospace; margin-right:6px; }
+  .chapters{ max-width:1200px; margin:0 auto; padding:10px 5% 0; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .chap{ text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px 20px 20px; cursor:pointer; color:var(--paper); font-family:'Inter',sans-serif; transition:border-color .2s, transform .2s, background .2s; position:relative; }
+  .chap:hover{ transform:translateY(-3px); border-color:var(--muted); }
+  .chap.on{ border-color:var(--accent); background:var(--panel-2); }
+  .chap .no{ font-family:'Space Mono',monospace; font-size:11px; color:var(--accent-2); letter-spacing:.15em; }
+  .chap .ti{ display:block; font-family:'Anton',sans-serif; text-transform:uppercase; font-size:24px; margin:8px 0 6px; }
+  .chap .su{ display:block; color:var(--muted); font-size:13px; line-height:1.45; }
+  .chap .bd{ position:absolute; top:16px; right:16px; font-size:10.5px; font-family:'Space Mono',monospace; background:var(--accent); color:#fff; padding:3px 8px; border-radius:5px; }
+  .stage{ max-width:1200px; margin:0 auto; padding:44px 5% 70px; scroll-margin-top:10px; }
+  .chapter{ display:none; }
+  .chapter.show{ display:block; animation:rise .45s ease both; }
+  @keyframes rise{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;} }
+  .ch-head{ display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:8px; }
+  .ch-head h2{ font-size:clamp(30px,4.5vw,50px); }
+  .ch-lead{ color:var(--muted); max-width:680px; line-height:1.65; font-size:16px; margin:10px 0 34px; }
+  .next-row{ margin-top:54px; padding-top:26px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; color:var(--muted); font-size:14px; }
+  .tabs{ display:flex; gap:8px; flex-wrap:wrap; margin:0 0 28px; }
+  .tabs button{ background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:100px; padding:9px 18px; font:700 13px 'Inter',sans-serif; cursor:pointer; transition:all .2s; }
+  .tabs button:hover{ color:var(--paper); border-color:var(--muted); }
+  .tabs button.on{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .pane{ display:none; }
+  .pane.show{ display:block; animation:rise .35s ease both; }
+  .two{ display:grid; grid-template-columns:1.05fr 1fr; gap:26px; align-items:start; }
+  .facts{ display:grid; gap:10px; margin:18px 0 6px; }
+  .fact{ display:flex; gap:14px; padding:12px 0; border-top:1px solid var(--line); font-size:14.5px; line-height:1.5; }
+  .fact b{ min-width:92px; color:var(--accent-2); font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.04em; padding-top:2px; font-weight:700; }
+  .pod-card{ background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .pod-media{ aspect-ratio:16/10; background:linear-gradient(135deg,#12261b,#15171E); position:relative; display:flex; align-items:center; justify-content:center; }
+  .pod-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.9; }
+  .pod-media iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .pod-media .big-play{ position:relative; z-index:2; width:72px; height:72px; border-radius:50%; border:0; background:#1DB954; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(0,0,0,.5); transition:transform .2s; }
+  .pod-media .big-play:hover{ transform:scale(1.08); }
+  .pod-media .big-play svg{ width:28px; height:28px; margin-left:3px; }
+  .pod-body{ padding:22px 24px 26px; }
+  .pod-body h3{ font-size:24px; margin-bottom:10px; }
+  .pod-body p{ color:var(--muted); font-size:14.5px; line-height:1.6; margin:0; }
+  .pod-body .hx-actions{ margin-top:18px; }
+  .stats.top{ margin:0 0 30px; }
+  .phone-wrap{ display:grid; grid-template-columns:auto 1fr; gap:44px; align-items:center; }
+  .phone{ width:min(290px,70vw); border-radius:38px; border:9px solid #1d2029; background:#05060a; box-shadow:0 30px 70px rgba(0,0,0,.6), 0 0 0 1px var(--line); overflow:hidden; position:relative; aspect-ratio:9/17.5; }
+  .phone img{ width:100%; display:block; position:absolute; top:0; left:0; opacity:0; transition:opacity .35s; }
+  .phone img.on{ opacity:1; }
+  .scr-list{ display:grid; gap:12px; }
+  .scr{ text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; cursor:pointer; color:var(--paper); font-family:'Inter',sans-serif; transition:border-color .2s, background .2s; }
+  .scr:hover{ border-color:var(--muted); }
+  .scr.on{ border-color:var(--accent); background:var(--panel-2); }
+  .scr b{ display:block; font-size:15px; margin-bottom:4px; }
+  .scr span{ color:var(--muted); font-size:13.5px; line-height:1.55; display:block; }
+  .scr:not(.on) span{ display:none; }
+  .ph-note{ margin-top:14px; font-size:12.5px; color:var(--muted); }
+  details.acc{ background:var(--panel); border:1px solid var(--line); border-radius:16px; margin-bottom:14px; }
+  details.acc summary{ list-style:none; cursor:pointer; padding:20px 24px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  details.acc summary::-webkit-details-marker{ display:none; }
+  details.acc summary .st{ font-family:'Anton',sans-serif; text-transform:uppercase; font-size:22px; }
+  details.acc summary .ss{ color:var(--muted); font-size:13.5px; margin-top:4px; display:block; font-family:'Inter',sans-serif; text-transform:none; }
+  details.acc summary .pl{ font-family:'Space Mono',monospace; color:var(--accent-2); font-size:13px; white-space:nowrap; }
+  details.acc[open] summary .pl::before{ content:'Zuklappen −'; }
+  details.acc:not([open]) summary .pl::before{ content:'Öffnen +'; }
+  details.acc .acc-body{ padding:6px 24px 28px; }
+  .acc-text{ color:var(--muted); line-height:1.6; font-size:14.5px; margin:0 0 22px; max-width:720px; }
+  .reels{ grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  @media(max-width:900px){ .chapters{ grid-template-columns:1fr 1fr; } .two,.phone-wrap{ grid-template-columns:1fr; } .phone{ margin:0 auto; } }
+  @media(max-width:520px){ .chapters{ grid-template-columns:1fr; } }
+  button.btn-ghost,button.btn-primary{ font-family:'Inter',sans-serif; cursor:pointer; }
+  button.btn-ghost{ background:transparent; color:var(--paper); }
+  button.btn-primary{ border:0; }
+  .hero.v2 .hero-inner{ max-width:1200px; margin:0 auto; }
+  .hero.v2{ justify-content:flex-start; }
+  .hero.v2 .hero-inner{ padding:0 calc(5% - 5% + 0px); }
+  @media(min-width:1000px){ .hero.v2 .hero-inner{ padding-left:calc((100% - 1200px)/2 + 0px); } }
 </style>
 </head>
 <body>
-
   <div class="ticker-wrap">
-    <div class="ticker mono">CONTENT&nbsp;CREATION&nbsp;•&nbsp;SOCIAL&nbsp;MEDIA&nbsp;•&nbsp;SEO&nbsp;•&nbsp;VIDEO&nbsp;PRODUKTION&nbsp;•&nbsp;GRAFIKDESIGN&nbsp;•&nbsp;ONLINE-MARKETING&nbsp;•&nbsp;CONTENT&nbsp;CREATION&nbsp;•&nbsp;SOCIAL&nbsp;MEDIA&nbsp;•&nbsp;SEO&nbsp;•&nbsp;VIDEO&nbsp;PRODUKTION&nbsp;•&nbsp;GRAFIKDESIGN&nbsp;•&nbsp;ONLINE-MARKETING&nbsp;•&nbsp;</div>
+    <div class="ticker mono">KI-MARKETING&nbsp;•&nbsp;AUTOMATION&nbsp;•&nbsp;PODCAST&nbsp;•&nbsp;CONTENT&nbsp;CREATION&nbsp;•&nbsp;SOCIAL&nbsp;MEDIA&nbsp;•&nbsp;SEO&nbsp;•&nbsp;VIDEO&nbsp;•&nbsp;GRAFIKDESIGN&nbsp;•&nbsp;KI-MARKETING&nbsp;•&nbsp;AUTOMATION&nbsp;•&nbsp;PODCAST&nbsp;•&nbsp;CONTENT&nbsp;CREATION&nbsp;•&nbsp;SOCIAL&nbsp;MEDIA&nbsp;•&nbsp;SEO&nbsp;•&nbsp;VIDEO&nbsp;•&nbsp;GRAFIKDESIGN&nbsp;•&nbsp;</div>
   </div>
 
   <nav>
     <div class="nav-name">JH</div>
     <div class="nav-links">
-      <a href="#gutefrage">Gutefrage.net</a>
-      <a href="#schalke">Schalke 04</a>
       <a href="#hescuro">HESCURO</a>
       <a href="#automation">Automation</a>
+      <a href="#content">Content</a>
       <a href="#studium">Studium</a>
       <a class="btn-linkedin" href="https://www.linkedin.com/in/jannis-heinig-252617291/" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
   </nav>
 
-  <section class="hero">
+  <section class="hero v2">
     <div class="hero-inner">
-      <div class="hero-photo-wrap">
-        <img src="photo.png" alt="Jannis Heinig">
-      </div>
+      <div class="hero-photo-wrap"><img src="photo.png" alt="Jannis Heinig"></div>
       <div>
         <div class="eyebrow">PORTFOLIO</div>
         <h1>JANNIS<br>HEINIG</h1>
-        <div class="role">MEDIENMANAGER</div>
-        <p class="tagline">Content Creator und Marketingmanager mit Leidenschaft für Sport und digitale Formate — von der Grafik über das Reel bis zur fertigen Kampagne.</p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#gutefrage">Zur Arbeit ↓</a>
-          <a class="btn-ghost" href="https://www.linkedin.com/in/jannis-heinig-252617291/" target="_blank" rel="noopener">LinkedIn-Profil</a>
+        <div class="role">KI-MARKETING · MEDIENMANAGER</div>
+        <p class="tagline">Marketing mit Schwerpunkt KI bei den HESCURO Kliniken. Davor Content Creation bei Gutefrage.net und Social Media beim FC Schalke 04. Hier ist die Arbeit, nach Relevanz sortiert.</p>
+        <div class="hero-chips">
+          <span class="chip"><i>01</i>Vollzeit bei HESCURO</span>
+          <span class="chip"><i>02</i>Eigene n8n-Automationen</span>
+          <span class="chip"><i>03</i>Reels, Grafiken, Podcast</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block reveal" id="gutefrage">
-    <div class="section-head">
-      <span class="tag">WERKSTUDENT</span>
-      <h2>Gutefrage.net — Content Creation</h2>
-    </div>
-    <p class="section-sub">UGC-Grafiken und Video-Reels rund um Sport und Lifestyle-Themen — konzipiert, gestaltet und produziert für die App 3house von Gutefrage.net.</p>
+  <div class="chapters" id="chapters">
+    <button class="chap" data-ch="hescuro"><span class="no">01</span><span class="bd">AKTUELL</span><span class="ti">HESCURO</span><span class="su">Marketing mit KI-Schwerpunkt und der Podcast, den ich moderiere</span></button>
+    <button class="chap" data-ch="automation"><span class="no">02</span><span class="ti">Automation</span><span class="su">Selbst gebaut: n8n und Claude als persönlicher Trainingsplan</span></button>
+    <button class="chap" data-ch="content"><span class="no">03</span><span class="ti">Content</span><span class="su">Grafiken, Reels und Social Media für Gutefrage.net und Schalke 04</span></button>
+    <button class="chap" data-ch="studium"><span class="no">04</span><span class="ti">Studium</span><span class="su">Bachelorarbeit, Podcast-Projekte und Produktbroschüre</span></button>
+  </div>
 
-    <h3 class="subhead">Grafik-Design</h3>
-    <div class="gallery">
+  <main class="stage" id="stage">
+
+    <!-- 01 HESCURO -->
+    <section class="chapter" id="ch-hescuro">
+      <div class="ch-head"><span class="tag">AKTUELL</span><h2>HESCURO Kliniken</h2></div>
+      <p class="ch-lead">Seit Kurzem Vollzeit im Marketing der HESCURO KLINIK Bad Bocklet. Mein Schwerpunkt ist KI-Marketing, dazu moderiere ich den Klinik-Podcast.</p>
+      <div class="two">
+        <div>
+          <div class="facts">
+            <div class="fact"><b>ROLLE</b><span>Mitarbeiter Marketing, Schwerpunkt KI-Marketing</span></div>
+            <div class="fact"><b>STANDORT</b><span>HESCURO KLINIK Bad Bocklet</span></div>
+            <div class="fact"><b>PODCAST</b><span>Moderation von „Hescuro im Gespräch“ auf YouTube und Spotify</span></div>
+            <div class="fact"><b>KI-PRAXIS</b><span>Wie ich KI in eigenen Projekten einsetze, zeigt das nächste Kapitel.</span></div>
+          </div>
+          <div class="hx-actions"><button class="btn-primary go" data-go="automation">Eigene KI-Projekte ansehen →</button></div>
+        </div>
+        <div class="pod-card">
+          <div class="pod-media" id="pod-media">
+            <img src="https://image-cdn-ak.spotifycdn.com/image/ab6765630000ba8a07f9c4da0d6ffed4108be879" alt="Cover Hescuro im Gespräch" onerror="this.remove()">
+            <button class="big-play" id="pod-load" aria-label="Podcast hier abspielen"><svg viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></button>
+          </div>
+          <div class="pod-body">
+            <h3>Hescuro im Gespräch</h3>
+            <p>Gesundheit, Medizin und die Menschen hinter HESCURO: medizinische Themen, aktuelle Entwicklungen und Besuche in den Kliniken und Fachabteilungen. Der Player lädt erst nach Klick, dabei verbindet sich dein Browser mit Spotify.</p>
+            <div class="hx-actions">
+              <a class="btn-primary" href="https://open.spotify.com/show/6NiM5m5vOb05Q0sDcbvSrR?si=ecd849cb08f94f05" target="_blank" rel="noopener">Auf Spotify</a>
+              <a class="btn-ghost" href="https://youtube.com/playlist?list=PLJqc1YTj3sVk&si=po9cOSTkRWV068XG" target="_blank" rel="noopener">YouTube-Playlist</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="next-row"><span>Weiter im Pfad</span><button class="btn-ghost go" data-go="automation">02 Automation →</button></div>
+    </section>
+
+    <!-- 02 Automation -->
+    <section class="chapter" id="ch-automation">
+      <div class="ch-head"><span class="tag">PRIVATES PROJEKT</span><h2>Trainingsplan-Autopilot</h2></div>
+      <p class="ch-lead">Ein persönlicher Trainingsplan, der sich jede Woche selbst schreibt und täglich an meine Tagesform anpasst. Gebaut mit n8n und Claude, bedient über Telegram und ein eigenes Web-Dashboard.</p>
+      <div class="stats top">
+        <div class="stat"><div class="n">2</div><div class="l">verbundene Workflows</div></div>
+        <div class="stat"><div class="n">85+</div><div class="l">Nodes im Autopilot</div></div>
+        <div class="stat"><div class="n">3</div><div class="l">KI-Schritte mit Claude</div></div>
+        <div class="stat"><div class="n">Täglich</div><div class="l">Check-in und Anpassung</div></div>
+      </div>
+      <div class="tabs" data-tabs>
+        <button class="on" data-tab="a-hub">Der Hub in der App</button>
+        <button data-tab="a-flow">So funktioniert es</button>
+      </div>
+      <div class="pane show" id="a-hub">
+        <div class="phone-wrap">
+          <div class="phone" id="phone">
+            <img class="on" src="hub1.jpg" alt="Gesundheits-Hub Übersicht" data-i="0">
+            <img src="hub2.jpg" alt="Gesundheits-Hub Training" data-i="1" loading="lazy">
+            <img src="hub3.jpg" alt="Gesundheits-Hub Ernährung" data-i="2" loading="lazy">
+          </div>
+          <div>
+            <div class="scr-list" id="scr-list">
+              <button class="scr on" data-i="0"><b>Übersicht</b><span>Ein Bereitschafts-Score aus Schlaf, Ruhepuls im Vergleich zum 14-Tage-Schnitt und der Trainingsbelastung der letzten drei Tage. Das ist meine eigene Faustformel, keine medizinische Aussage. Darunter stehen die Tagesziele.</span></button>
+              <button class="scr" data-i="1"><b>Training</b><span>Der Wochenplan als Kalenderleiste mit Status geplant, erledigt, ausgelassen. Jede Einheit enthält Übungen mit Gerät, Satzschema, Gewicht und einer kurzen Begründung, die Claude mitliefert.</span></button>
+              <button class="scr" data-i="2"><b>Ernährung</b><span>Mahlzeiten schreibe ich als Freitext. Die KI-Schätzung berechnet daraus Kalorien und Makros, alternativ trage ich manuell ein.</span></button>
+            </div>
+            <p class="ph-note">Echte Screenshots meiner App, aufgenommen mittags: Die Tageswerte sind deshalb noch leer.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pane" id="a-flow">
+        <p class="acc-text">Klick auf einen Baustein, um zu sehen, was er tut.</p>
+        <div class="flow" id="flow">
+      <div class="flow-col"><h4>1 Daten rein</h4>
+        <button class="node" data-k="health">Health-Webhook<small>Schlaf, Puls, Aktivität</small></button>
+        <button class="node" data-k="workouts">Workouts-Webhook<small>absolvierte Einheiten</small></button>
+        <button class="node" data-k="tg">Telegram-Check-in<small>Befinden per Nachricht</small></button>
+      </div>
+      <div class="flow-col"><h4>2 Speicher</h4>
+        <button class="node" data-k="sheet">Google Sheets<small>Baseline, Plan, Log, Training</small></button>
+        <button class="node" data-k="archiv">Monatsarchiv<small>räumt alte Daten auf</small></button>
+      </div>
+      <div class="flow-col"><h4>3 KI-Entscheidung</h4>
+        <button class="node" data-k="week">Wochenplan (So 18:00)<small>Claude schreibt den Plan</small></button>
+        <button class="node" data-k="day">Tagesanpassung (14:00)<small>Einheit heute behalten, kürzen, verschieben</small></button>
+        <button class="node" data-k="struct">Training strukturieren<small>Freitext wird zu Daten</small></button>
+      </div>
+      <div class="flow-col"><h4>4 Ausgabe</h4>
+        <button class="node" data-k="send">Telegram-Nachricht<small>Plan und Tagesentscheidung</small></button>
+        <button class="node" data-k="hub">Gesundheits-Hub<small>Web-Dashboard mit API</small></button>
+        <button class="node" data-k="err">Fehlerbehandlung<small>Meldung bei Ausfall</small></button>
+      </div>
+    </div>
+    <div class="flow-detail" id="flow-detail">Wähle einen Baustein.</div>
+    <div class="stats">
+      <div class="stat"><div class="n">2</div><div class="l">verbundene Workflows</div></div>
+      <div class="stat"><div class="n">85+</div><div class="l">Nodes im Autopilot</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">KI-Schritte mit Claude</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">manuelle Planung pro Woche</div></div>
+    </div>
+      </div>
+      <div class="next-row"><button class="btn-ghost go" data-go="hescuro">← 01 HESCURO</button><button class="btn-ghost go" data-go="content">03 Content →</button></div>
+    </section>
+
+    <!-- 03 Content -->
+    <section class="chapter" id="ch-content">
+      <div class="ch-head"><span class="tag">CONTENT</span><h2>Grafiken, Reels, Social Media</h2></div>
+      <p class="ch-lead">Entstanden als Werkstudent bei Gutefrage.net für die App 3house und im Praktikum beim FC Schalke 04.</p>
+      <div class="tabs" data-tabs>
+        <button class="on" data-tab="c-reels">Gutefrage Reels</button>
+        <button data-tab="c-gfx">Gutefrage Grafiken</button>
+        <button data-tab="c-s04">FC Schalke 04</button>
+      </div>
+      <div class="pane show" id="c-reels"><div class="reels">
+      <div class="reel-frame">
+        <video controls preload="none" poster="trikots1_poster_hi.jpg" playsinline>
+          <source src="trikots1_hi.mp4" type="video/mp4">
+        </video>
+        <div class="reel-cap"><div class="t">Trikot-Vorstellung — Teil 1</div><div class="d">Talking-Head-Reel im Vertikalformat</div></div>
+      </div>
+      <div class="reel-frame">
+        <video controls preload="none" poster="trikots_poster_hi.jpg" playsinline>
+          <source src="trikots_hi.mp4" type="video/mp4">
+        </video>
+        <div class="reel-cap"><div class="t">Trikot-Vorstellung — Teil 2</div><div class="d">Talking-Head-Reel im Vertikalformat</div></div>
+      </div>
+      <div class="reel-frame">
+        <video controls preload="none" poster="flatastic_poster_hi.jpg" playsinline>
+          <source src="flatastic_hi.mp4" type="video/mp4">
+        </video>
+        <div class="reel-cap"><div class="t">Flatastic</div><div class="d">App-Vorstellung im Reel-Format</div></div>
+      </div>
+      <div class="reel-frame">
+        <video controls preload="none" poster="caprese_poster_hi.jpg" playsinline>
+          <source src="caprese_hi.mp4" type="video/mp4">
+        </video>
+        <div class="reel-cap"><div class="t">Caprese Bacon Ciabatta</div><div class="d">Rezept-Reel: Zubereitung Schritt für Schritt</div></div>
+      </div>
+    </div></div>
+      <div class="pane" id="c-gfx"><div class="gallery">
       <div class="card" data-img="nba.jpg">
         <img src="nba.jpg" alt="NBA Draft Prospect Card">
         <span class="zoom-hint">Klicken zum Vergrößern ⤢</span>
@@ -315,44 +521,10 @@
         <span class="zoom-hint">Klicken zum Vergrößern ⤢</span>
         <div class="card-cap"><div class="t">App-Vergleich Ernährungstracking</div><div class="d">Yazio, Lifesum & MyFitnessPal im Vergleich</div></div>
       </div>
-    </div>
-
-    <h3 class="subhead">Video-Content</h3>
-    <div class="reels">
-      <div class="reel-frame">
-        <video controls preload="metadata" poster="trikots1_poster_hi.jpg" playsinline>
-          <source src="trikots1_hi.mp4" type="video/mp4">
-        </video>
-        <div class="reel-cap"><div class="t">Trikot-Vorstellung — Teil 1</div><div class="d">Talking-Head-Reel im Vertikalformat</div></div>
-      </div>
-      <div class="reel-frame">
-        <video controls preload="metadata" poster="trikots_poster_hi.jpg" playsinline>
-          <source src="trikots_hi.mp4" type="video/mp4">
-        </video>
-        <div class="reel-cap"><div class="t">Trikot-Vorstellung — Teil 2</div><div class="d">Talking-Head-Reel im Vertikalformat</div></div>
-      </div>
-      <div class="reel-frame">
-        <video controls preload="metadata" poster="flatastic_poster_hi.jpg" playsinline>
-          <source src="flatastic_hi.mp4" type="video/mp4">
-        </video>
-        <div class="reel-cap"><div class="t">Flatastic</div><div class="d">App-Vorstellung im Reel-Format</div></div>
-      </div>
-      <div class="reel-frame">
-        <video controls preload="metadata" poster="caprese_poster_hi.jpg" playsinline>
-          <source src="caprese_hi.mp4" type="video/mp4">
-        </video>
-        <div class="reel-cap"><div class="t">Caprese Bacon Ciabatta</div><div class="d">Rezept-Reel: Zubereitung Schritt für Schritt</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block reveal" id="schalke">
-    <div class="section-head">
-      <span class="tag">PRAKTIKUM</span>
-      <h2>FC Schalke 04 — Social Media</h2>
-    </div>
-    <p class="section-sub">Auswahl an Instagram-Beiträgen, entstanden während meines Praktikums im Social-Media-Team des FC Schalke 04. Auf das Bild klicken öffnet den Beitrag direkt auf Instagram.</p>
-    <div class="insta-grid">
+    </div></div>
+      <div class="pane" id="c-s04">
+        <p class="acc-text">Instagram-Beiträge aus dem Praktikum im Social-Media-Team. Ein Klick öffnet den Beitrag auf Instagram.</p>
+        <div class="insta-grid">
       <a class="insta-card" href="https://www.instagram.com/reel/DDrqgBDoU_7/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener">
         <img src="ig_sylla.jpg" alt="Moussa Sylla Torjubel">
         <div class="veil"></div>
@@ -384,95 +556,41 @@
         <div class="lbl">Reel ansehen ↗</div>
       </a>
     </div>
-  </section>
+      </div>
+      <div class="next-row"><button class="btn-ghost go" data-go="automation">← 02 Automation</button><button class="btn-ghost go" data-go="studium">04 Studium →</button></div>
+    </section>
 
-
-  <section class="block reveal" id="hescuro">
-    <div class="section-head">
-      <span class="tag">AKTUELL</span>
-      <h2>HESCURO Kliniken</h2>
-    </div>
-    <p class="section-sub">Im Marketing der HESCURO KLINIK Bad Bocklet, mit Schwerpunkt KI-Marketing. Dazu moderiere ich den Podcast „Hescuro im Gespräch“.</p>
-    <div class="hx-grid">
-      <div class="hx-card">
-        <h3>Hescuro im Gespräch</h3>
-        <p>Gesundheit, Medizin und die Menschen hinter HESCURO: Folgen über medizinische Themen, aktuelle Entwicklungen und Besuche in den Kliniken und Fachabteilungen. Ich moderiere den Podcast.</p>
-        <div class="hx-actions">
-          <a class="btn-primary" href="https://youtube.com/playlist?list=PLJqc1YTj3sVk&si=po9cOSTkRWV068XG" target="_blank" rel="noopener">Auf YouTube</a>
-          <a class="btn-ghost" href="https://open.spotify.com/show/6NiM5m5vOb05Q0sDcbvSrR?si=ecd849cb08f94f05" target="_blank" rel="noopener">Auf Spotify</a>
+    <!-- 04 Studium -->
+    <section class="chapter" id="ch-studium">
+      <div class="ch-head"><span class="tag">STUDIUM</span><h2>Medienmanagement</h2></div>
+      <p class="ch-lead">Arbeitsproben aus dem Studium an der THWS. Alles aufklappbar.</p>
+      <details class="acc" open>
+        <summary><div><span class="st">Bachelorarbeit</span><span class="ss">Krisenkommunikation von Sportvereinen und Athleten · Note 1,7</span></div><span class="pl"></span></summary>
+        <div class="acc-body"><div class="thesis-card">
+      <div class="thesis-page">
+        <div class="thesis-grade-stamp">NOTE<br>1,7</div>
+        <div class="thesis-page-header">
+          <div class="thesis-uni">Technische Hochschule<br>Würzburg-Schweinfurt</div>
+          <div class="thesis-school">THWS Business School</div>
+        </div>
+        <div class="thesis-page-body">
+          <div class="thesis-label">Bachelorarbeit</div>
+          <div class="thesis-page-title">Wie lässt sich auf Basis theoretischer Modelle und empirischer Fallstudien ein Schema zur Analyse der Krisenkommunikation von Sportvereinen und Athleten bei Shitstorms in sozialen Medien entwickeln?</div>
+          <div class="thesis-divider"></div>
+          <div class="thesis-degree">zur Erlangung des akademischen Grades<br><strong>Bachelor of Arts</strong></div>
+        </div>
+        <div class="thesis-page-footer">
+          <div><strong>Jannis Heinig</strong> · Matrikel-Nr. 5722020</div>
+          <div>bei Prof. Dr. Steffen Hillebrecht · Fach Medienmanagement</div>
+          <div>Wintersemester 2025/26</div>
         </div>
       </div>
-      <div class="hx-card">
-        <h3>KI im Klinikmarketing</h3>
-        <p>Ich setze KI dort ein, wo sie Redaktions- und Marketingarbeit schneller und sauberer macht: Texte, Abläufe, Auswertung. Wie ich so etwas baue, zeigt das private Projekt darunter.</p>
-        <div class="hx-actions"><a class="btn-ghost" href="#automation">Zum Automations-Projekt ↓</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block reveal" id="automation">
-    <div class="section-head">
-      <span class="tag">AUTOMATION</span>
-      <h2>Trainingsplan-Autopilot &amp; Gesundheits-Hub</h2>
-    </div>
-    <p class="section-sub">Privates Projekt in n8n: ein persönlicher Trainingsplan, der sich jede Woche selbst schreibt und täglich an meine Tagesform anpasst. Klick auf die Bausteine, dann siehst du, was sie tun.</p>
-    <div class="flow" id="flow">
-      <div class="flow-col"><h4>1 Daten rein</h4>
-        <button class="node" data-k="health">Health-Webhook<small>Schlaf, Puls, Aktivität</small></button>
-        <button class="node" data-k="workouts">Workouts-Webhook<small>absolvierte Einheiten</small></button>
-        <button class="node" data-k="tg">Telegram-Check-in<small>Befinden per Nachricht</small></button>
-      </div>
-      <div class="flow-col"><h4>2 Speicher</h4>
-        <button class="node" data-k="sheet">Google Sheets<small>Baseline, Plan, Log, Training</small></button>
-        <button class="node" data-k="archiv">Monatsarchiv<small>räumt alte Daten auf</small></button>
-      </div>
-      <div class="flow-col"><h4>3 KI-Entscheidung</h4>
-        <button class="node" data-k="week">Wochenplan (So 18:00)<small>Claude schreibt den Plan</small></button>
-        <button class="node" data-k="day">Tagesanpassung (14:00)<small>Einheit heute behalten, kürzen, verschieben</small></button>
-        <button class="node" data-k="struct">Training strukturieren<small>Freitext wird zu Daten</small></button>
-      </div>
-      <div class="flow-col"><h4>4 Ausgabe</h4>
-        <button class="node" data-k="send">Telegram-Nachricht<small>Plan und Tagesentscheidung</small></button>
-        <button class="node" data-k="hub">Gesundheits-Hub<small>Web-Dashboard mit API</small></button>
-        <button class="node" data-k="err">Fehlerbehandlung<small>Meldung bei Ausfall</small></button>
-      </div>
-    </div>
-    <div class="flow-detail" id="flow-detail">Wähle einen Baustein.</div>
-    <div class="stats">
-      <div class="stat"><div class="n">2</div><div class="l">verbundene Workflows</div></div>
-      <div class="stat"><div class="n">85+</div><div class="l">Nodes im Autopilot</div></div>
-      <div class="stat"><div class="n">3</div><div class="l">KI-Schritte mit Claude</div></div>
-      <div class="stat"><div class="n">0</div><div class="l">manuelle Planung pro Woche</div></div>
-    </div>
-    <div class="hub">
-      <div class="hub-top"><b>Gesundheits-Hub</b><span class="hub-note">Nachbau der Oberfläche mit Beispieldaten, keine echten Gesundheitsdaten</span></div>
-      <div class="hub-grid">
-        <div class="hub-tile"><div class="l">Gewicht</div><div class="v">78,4 <small>kg</small></div></div>
-        <div class="hub-tile"><div class="l">Kalorien heute</div><div class="v">2.140 <small>/ 2.600 kcal</small></div></div>
-        <div class="hub-tile"><div class="l">Einheiten diese Woche</div><div class="v">3 <small>/ 4</small></div></div>
-        <div class="hub-tile"><div class="l">Schlaf Ø</div><div class="v">7,2 <small>h</small></div></div>
-      </div>
-      <div class="hub-row">
-        <div class="hub-tile"><div class="l">Trainingsvolumen, letzte 7 Wochen (Beispiel)</div>
-          <div class="bars" style="margin-bottom:22px"><div style="height:45%"><span>W1</span></div><div style="height:60%"><span>W2</span></div><div style="height:52%"><span>W3</span></div><div style="height:74%"><span>W4</span></div><div style="height:68%"><span>W5</span></div><div style="height:85%"><span>W6</span></div><div style="height:78%"><span>W7</span></div></div></div>
-        <div class="hub-tile"><div class="l">Wochenplan (Beispiel)</div>
-          <div class="plan-line"><span>Mo</span><em>Oberkörper</em></div>
-          <div class="plan-line"><span>Mi</span><em>Unterkörper</em></div>
-          <div class="plan-line"><span>Fr</span><em>Ganzkörper</em></div>
-          <div class="plan-line"><span>Sa</span><em>Ausdauer</em></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block reveal" id="studium">
-    <div class="section-head">
-      <span class="tag">STUDIUM</span>
-      <h2>Arbeitsproben aus dem Studium</h2>
-    </div>
-
-
-    <h3 class="subhead">Podcast-Produktion</h3>
-    <div class="podcast-grid">
+      <a class="btn-primary thesis-dl" href="thesis/Bachelorarbeit_Jannis_Heinig.pdf" download="Bachelorarbeit_Jannis_Heinig.pdf">PDF herunterladen ↓</a>
+    </div></div>
+      </details>
+      <details class="acc">
+        <summary><div><span class="st">Podcast-Produktion</span><span class="ss">Vier Podcast-Folgen auf Spotify</span></div><span class="pl"></span></summary>
+        <div class="acc-body"><div class="podcast-grid">
       <a class="podcast-card" href="https://open.spotify.com/episode/799B7b6Z6I3IghvBKVGlSM?si=Zu_HZJZFR7G5x2tbISc1Ng" target="_blank" rel="noopener">
         <div class="podcast-cover">
           <img src="https://i.scdn.co/image/ab6765630000ba8a0a85635d8b293a2069d8164a" alt="wü2go - grün unterwegs Cover" loading="lazy">
@@ -521,12 +639,11 @@
           <div class="d">Ein Blick auf die bekanntesten Verschwörungstheorien rund um die Corona-Pandemie.</div>
         </div>
       </a>
-    </div>
-
-
-    <h3 class="subhead">Produktbroschüre</h3>
-    <p class="section-sub" style="margin-bottom:24px;">Im Rahmen des Medienprojekts 2 habe ich zusammen mit anderen Kommilitonen eine Produktbroschüre neu gestaltet. Diese gilt nun als Vorlage für weitere Broschüren der Firma.</p>
-    <div class="book-outer">
+    </div></div>
+      </details>
+      <details class="acc">
+        <summary><div><span class="st">Produktbroschüre</span><span class="ss">Neu gestaltet im Medienprojekt 2 · 36 Seiten zum Blättern</span></div><span class="pl"></span></summary>
+        <div class="acc-body"><p class="acc-text" >Im Rahmen des Medienprojekts 2 habe ich zusammen mit anderen Kommilitonen eine Produktbroschüre neu gestaltet. Diese gilt nun als Vorlage für weitere Broschüren der Firma.</p><div class="book-outer">
       <div class="book-wrap">
         <button class="book-nav left" id="book-prev" aria-label="Vorherige Seite">‹</button>
         <div class="book" id="book">
@@ -543,36 +660,16 @@
         <span>springen</span>
         <button id="book-jump-go">Los ↵</button>
       </div>
-    </div>
-
-    <h3 class="subhead">Bachelorarbeit</h3>
-    <div class="thesis-card">
-      <div class="thesis-page">
-        <div class="thesis-grade-stamp">NOTE<br>1,7</div>
-        <div class="thesis-page-header">
-          <div class="thesis-uni">Technische Hochschule<br>Würzburg-Schweinfurt</div>
-          <div class="thesis-school">THWS Business School</div>
-        </div>
-        <div class="thesis-page-body">
-          <div class="thesis-label">Bachelorarbeit</div>
-          <div class="thesis-page-title">Wie lässt sich auf Basis theoretischer Modelle und empirischer Fallstudien ein Schema zur Analyse der Krisenkommunikation von Sportvereinen und Athleten bei Shitstorms in sozialen Medien entwickeln?</div>
-          <div class="thesis-divider"></div>
-          <div class="thesis-degree">zur Erlangung des akademischen Grades<br><strong>Bachelor of Arts</strong></div>
-        </div>
-        <div class="thesis-page-footer">
-          <div><strong>Jannis Heinig</strong> · Matrikel-Nr. 5722020</div>
-          <div>bei Prof. Dr. Steffen Hillebrecht · Fach Medienmanagement</div>
-          <div>Wintersemester 2025/26</div>
-        </div>
-      </div>
-      <a class="btn-primary thesis-dl" href="thesis/Bachelorarbeit_Jannis_Heinig.pdf" download="Bachelorarbeit_Jannis_Heinig.pdf">PDF herunterladen ↓</a>
-    </div>
-  </section>
+    </div></div>
+      </details>
+      <div class="next-row"><button class="btn-ghost go" data-go="content">← 03 Content</button><a class="btn-primary" href="https://www.linkedin.com/in/jannis-heinig-252617291/" target="_blank" rel="noopener">LinkedIn-Profil ↗</a></div>
+    </section>
+  </main>
 
   <footer>
     <div class="display">JANNIS HEINIG</div>
     <a class="btn-primary" href="https://www.linkedin.com/in/jannis-heinig-252617291/" target="_blank" rel="noopener">LinkedIn-Profil ansehen ↗</a>
-    <p>Medienmanager · Content Creation, Social Media & Marketingmanager</p>
+    <p>KI-Marketing · Content Creation · Social Media</p>
   </footer>
 
   <div class="lightbox" id="lightbox">
@@ -580,8 +677,8 @@
     <img id="lightbox-img" src="" alt="">
   </div>
 
-  <script>
-    const lightbox = document.getElementById('lightbox');
+<script>
+const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     document.querySelectorAll('.card').forEach(card => {
       card.addEventListener('click', () => {
@@ -604,8 +701,7 @@
         document.querySelectorAll('video').forEach(other => { if(other !== v) other.pause(); });
       });
     });
-
-    // Product brochure book viewer
+// Product brochure book viewer
     const brochurePages = ["brochure/page-01.jpg","brochure/page-02.jpg","brochure/page-03.jpg","brochure/page-04.jpg","brochure/page-05.jpg","brochure/page-06.jpg","brochure/page-07.jpg","brochure/page-08.jpg","brochure/page-09.jpg","brochure/page-10.jpg","brochure/page-11.jpg","brochure/page-12.jpg","brochure/page-13.jpg","brochure/page-14.jpg","brochure/page-15.jpg","brochure/page-16.jpg","brochure/page-17.jpg","brochure/page-18.jpg","brochure/page-19.jpg","brochure/page-20.jpg","brochure/page-21.jpg","brochure/page-22.jpg","brochure/page-23.jpg","brochure/page-24.jpg","brochure/page-25.jpg","brochure/page-26.jpg","brochure/page-27.jpg","brochure/page-28.jpg","brochure/page-29.jpg","brochure/page-30.jpg","brochure/page-31.jpg","brochure/page-32.jpg","brochure/page-33.jpg","brochure/page-34.jpg","brochure/page-35.jpg","brochure/page-36.jpg"];
     const totalPages = brochurePages.length;
     let spreadIndex = 0; // 0 = cover only, 1.. = pairs starting at page 2
@@ -688,7 +784,8 @@
 
     renderSpread();
   
-  (function(){
+  
+(function(){
     const D={
       health:'<b>Health-Webhook.</b> Nimmt Schlaf-, Puls- und Aktivitätsdaten vom Handy entgegen, normalisiert sie und schreibt sie in die Tabelle. Ohne diese Daten wüsste die KI nicht, wie erholt ich bin.',
       workouts:'<b>Workouts-Webhook.</b> Empfängt absolvierte Einheiten. Handelt es sich um Training, wird der Text von Claude in strukturierte Daten (Übung, Sätze, Gewicht) übersetzt und gespeichert.',
@@ -708,7 +805,38 @@
       n.classList.add('on'); box.innerHTML=D[n.dataset.k];
     }));
   })();
-</script>
+(function(){
+  const chapters=['hescuro','automation','content','studium'];
+  const cards=document.querySelectorAll('.chap');
+  function show(id,scroll){
+    if(!chapters.includes(id)) id='hescuro';
+    chapters.forEach(c=>document.getElementById('ch-'+c).classList.toggle('show',c===id));
+    cards.forEach(b=>b.classList.toggle('on',b.dataset.ch===id));
+    if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
+    if(scroll) document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  cards.forEach(b=>b.addEventListener('click',()=>show(b.dataset.ch,true)));
+  document.querySelectorAll('.go').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go,true)));
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.getAttribute('href').slice(1),true);}));
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+  show(location.hash.slice(1),false);
+  document.querySelectorAll('[data-tabs]').forEach(t=>{
+    t.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+      t.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+      let p=t.nextElementSibling;
+      while(p&&p.classList.contains('pane')){ p.classList.toggle('show',p.id===b.dataset.tab); p=p.nextElementSibling; }
+      if(b.dataset.tab==='c-reels'||true) document.querySelectorAll('video').forEach(v=>v.pause());
+    }));
+  });
+  const sc=document.querySelectorAll('#scr-list .scr'), ph=document.querySelectorAll('#phone img');
+  sc.forEach(b=>b.addEventListener('click',()=>{ sc.forEach(x=>x.classList.toggle('on',x===b)); ph.forEach(i=>i.classList.toggle('on',i.dataset.i===b.dataset.i)); }));
+  document.getElementById('pod-load').addEventListener('click',()=>{
+    const m=document.getElementById('pod-media'); m.innerHTML='';
+    const f=document.createElement('iframe'); f.src='https://open.spotify.com/embed/show/6NiM5m5vOb05Q0sDcbvSrR?utm_source=generator&theme=0';
+    f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'; f.loading='lazy'; f.title='Hescuro im Gespräch auf Spotify'; m.style.aspectRatio='auto'; m.style.height='352px'; m.appendChild(f);
+  });
+})();
 
+</script>
 </body>
 </html>
