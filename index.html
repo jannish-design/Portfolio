@@ -207,6 +207,24 @@
     .nav-links{ gap:14px; }
     .nav-links a:not(.btn-linkedin){ display:none; }
   }
+
+  .hx-grid{ display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:stretch; }
+  .hx-card{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:28px; }
+  .hx-card h3{ font-size:22px; margin-bottom:12px; }
+  .hx-card p{ color:var(--muted); line-height:1.65; font-size:15px; margin:0 0 14px; }
+  .hx-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+  .flow{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:8px 0 26px; }
+  .flow-col h4{ font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.15em; color:var(--accent-2); margin:0 0 10px; text-transform:uppercase; }
+  .node{ display:block; width:100%; text-align:left; background:var(--panel); color:var(--paper); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; font:600 13px 'Inter',sans-serif; cursor:pointer; transition:border-color .2s, background .2s; }
+  .node:hover,.node.on{ border-color:var(--accent); background:var(--panel-2); }
+  .node small{ display:block; color:var(--muted); font-weight:400; margin-top:3px; font-size:12px; }
+  .flow-detail{ background:var(--panel-2); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:12px; padding:20px 24px; min-height:96px; color:var(--paper); line-height:1.65; font-size:15px; }
+  .flow-detail b{ color:var(--accent-2); }
+  .stats{ display:flex; gap:14px; flex-wrap:wrap; margin-top:22px; }
+  .stat{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 20px; }
+  .stat .n{ font-family:'Anton',sans-serif; font-size:30px; color:var(--accent-2); }
+  .stat .l{ color:var(--muted); font-size:12px; }
+  @media(max-width:800px){ .hx-grid{ grid-template-columns:1fr; } .flow{ grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -220,6 +238,8 @@
     <div class="nav-links">
       <a href="#gutefrage">Gutefrage.net</a>
       <a href="#schalke">Schalke 04</a>
+      <a href="#hescuro">HESCURO</a>
+      <a href="#automation">Automation</a>
       <a href="#studium">Studium</a>
       <a class="btn-linkedin" href="https://www.linkedin.com/in/jannis-heinig-252617291/" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
@@ -346,6 +366,67 @@
         <div class="lbl">Reel ansehen ↗</div>
       </a>
     </div>
+  </section>
+
+
+  <section class="block reveal" id="hescuro">
+    <div class="section-head">
+      <span class="tag">AKTUELL</span>
+      <h2>HESCURO Kliniken</h2>
+    </div>
+    <p class="section-sub">Im Marketing der HESCURO KLINIK Bad Bocklet, mit Schwerpunkt KI-Marketing. Dazu moderiere ich den Podcast „Hescuro im Gespräch“.</p>
+    <div class="hx-grid">
+      <div class="hx-card">
+        <h3>Hescuro im Gespräch</h3>
+        <p>Der Podcast der HESCURO Kliniken, den ich moderiere. Zu hören auf YouTube und Spotify.</p>
+        <div class="hx-actions">
+          <a class="btn-primary" href="https://www.youtube.com/c/HESCUROKLINIKEN" target="_blank" rel="noopener">Auf YouTube</a>
+          <!--SPOTIFY-->
+        </div>
+      </div>
+      <div class="hx-card">
+        <h3>KI im Klinikmarketing</h3>
+        <p>Ich setze KI dort ein, wo sie Redaktions- und Marketingarbeit schneller und sauberer macht: Texte, Abläufe, Auswertung. Wie ich so etwas baue, zeigt das private Projekt darunter.</p>
+        <div class="hx-actions"><a class="btn-ghost" href="#automation">Zum Automations-Projekt ↓</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reveal" id="automation">
+    <div class="section-head">
+      <span class="tag">AUTOMATION</span>
+      <h2>Trainingsplan-Autopilot &amp; Gesundheits-Hub</h2>
+    </div>
+    <p class="section-sub">Privates Projekt in n8n: ein persönlicher Trainingsplan, der sich jede Woche selbst schreibt und täglich an meine Tagesform anpasst. Klick auf die Bausteine, dann siehst du, was sie tun.</p>
+    <div class="flow" id="flow">
+      <div class="flow-col"><h4>1 Daten rein</h4>
+        <button class="node" data-k="health">Health-Webhook<small>Schlaf, Puls, Aktivität</small></button>
+        <button class="node" data-k="workouts">Workouts-Webhook<small>absolvierte Einheiten</small></button>
+        <button class="node" data-k="tg">Telegram-Check-in<small>Befinden per Nachricht</small></button>
+      </div>
+      <div class="flow-col"><h4>2 Speicher</h4>
+        <button class="node" data-k="sheet">Google Sheets<small>Baseline, Plan, Log, Training</small></button>
+        <button class="node" data-k="archiv">Monatsarchiv<small>räumt alte Daten auf</small></button>
+      </div>
+      <div class="flow-col"><h4>3 KI-Entscheidung</h4>
+        <button class="node" data-k="week">Wochenplan (So 18:00)<small>Claude schreibt den Plan</small></button>
+        <button class="node" data-k="day">Tagesanpassung (14:00)<small>Einheit heute behalten, kürzen, verschieben</small></button>
+        <button class="node" data-k="struct">Training strukturieren<small>Freitext wird zu Daten</small></button>
+      </div>
+      <div class="flow-col"><h4>4 Ausgabe</h4>
+        <button class="node" data-k="send">Telegram-Nachricht<small>Plan und Tagesentscheidung</small></button>
+        <button class="node" data-k="hub">Gesundheits-Hub<small>Web-Dashboard mit API</small></button>
+        <button class="node" data-k="err">Fehlerbehandlung<small>Meldung bei Ausfall</small></button>
+      </div>
+    </div>
+    <div class="flow-detail" id="flow-detail">Wähle einen Baustein.</div>
+    <div class="stats">
+      <div class="stat"><div class="n">2</div><div class="l">verbundene Workflows</div></div>
+      <div class="stat"><div class="n">85+</div><div class="l">Nodes im Autopilot</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">KI-Schritte mit Claude</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">manuelle Planung pro Woche</div></div>
+    </div>
+    <!--SCREENS-->
   </section>
 
   <section class="block reveal" id="studium">
@@ -571,7 +652,28 @@
     jumpInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') doJump(); });
 
     renderSpread();
-  </script>
+  
+  (function(){
+    const D={
+      health:'<b>Health-Webhook.</b> Nimmt Schlaf-, Puls- und Aktivitätsdaten vom Handy entgegen, normalisiert sie und schreibt sie in die Tabelle. Ohne diese Daten wüsste die KI nicht, wie erholt ich bin.',
+      workouts:'<b>Workouts-Webhook.</b> Empfängt absolvierte Einheiten. Handelt es sich um Training, wird der Text von Claude in strukturierte Daten (Übung, Sätze, Gewicht) übersetzt und gespeichert.',
+      tg:'<b>Telegram-Check-in.</b> Täglich kommt eine Frage zum Befinden. Meine Antwort landet als Check-in in der Tabelle und fließt in die Tagesentscheidung ein.',
+      sheet:'<b>Google Sheets als Datenbank.</b> Autopilot und Hub lesen und schreiben dieselbe Tabelle. So bleibt alles an einem Ort und ich kann es jederzeit selbst ansehen.',
+      archiv:'<b>Monatsarchiv.</b> Zum Monatsstart werden alte Zeilen getrennt, ins Archiv geschrieben, geprüft und erst dann gelöscht. Erst prüfen, dann löschen, damit nichts verloren geht.',
+      week:'<b>Wochenplan.</b> Sonntag 18:00 sammelt der Workflow Baseline, Health-Daten, Check-ins, Präferenzen und den letzten Plan, gibt das als Kontext an Claude und speichert den neuen Plan.',
+      day:'<b>Tagesanpassung.</b> Mittags prüft der Workflow, ob heute eine Einheit ansteht. Falls ja, entscheidet Claude anhand von Schlaf und Check-in, ob sie so bleibt, leichter wird oder verschoben wird.',
+      struct:'<b>Training strukturieren.</b> Aus freiem Text wie „Bankdrücken 4x8 mit 60“ macht Claude sauber auswertbare Zeilen.',
+      send:'<b>Telegram als Oberfläche.</b> Plan, Tagesentscheidung und Bestätigungen kommen als Nachricht. Keine zusätzliche App nötig.',
+      hub:'<b>Gesundheits-Hub.</b> Ein eigenes Web-Dashboard, das über n8n-Webhooks ausgeliefert wird: Gewicht, Training, Ernährung, Ziele. Kalorien werden per KI und USDA-Datenbank geschätzt.',
+      err:'<b>Fehlerbehandlung.</b> Ein Error-Trigger meldet jeden Ausfall per Telegram, und ein Nachhol-Lauf um 07:00 erzeugt fehlende Pläne.'
+    };
+    const box=document.getElementById('flow-detail');
+    document.querySelectorAll('#flow .node').forEach(n=>n.addEventListener('click',()=>{
+      document.querySelectorAll('#flow .node').forEach(x=>x.classList.remove('on'));
+      n.classList.add('on'); box.innerHTML=D[n.dataset.k];
+    }));
+  })();
+</script>
 
 </body>
 </html>
