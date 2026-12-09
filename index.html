@@ -225,6 +225,24 @@
   .stat .n{ font-family:'Anton',sans-serif; font-size:30px; color:var(--accent-2); }
   .stat .l{ color:var(--muted); font-size:12px; }
   @media(max-width:800px){ .hx-grid{ grid-template-columns:1fr; } .flow{ grid-template-columns:1fr 1fr; } }
+
+  .hub{ margin-top:34px; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .hub-top{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+  .hub-top b{ font-family:'Anton',sans-serif; font-weight:400; text-transform:uppercase; font-size:20px; }
+  .hub-note{ font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); }
+  .hub-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .hub-tile{ background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .hub-tile .l{ color:var(--muted); font-size:12px; }
+  .hub-tile .v{ font-family:'Anton',sans-serif; font-size:28px; margin-top:4px; }
+  .hub-tile .v small{ font-family:'Inter',sans-serif; font-size:12px; color:var(--muted); }
+  .hub-row{ display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-top:12px; }
+  .bars{ display:flex; align-items:flex-end; gap:8px; height:110px; margin-top:12px; }
+  .bars div{ flex:1; background:var(--accent); border-radius:5px 5px 0 0; opacity:.85; position:relative; }
+  .bars span{ position:absolute; bottom:-18px; left:0; right:0; text-align:center; font-size:10px; color:var(--muted); }
+  .plan-line{ display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .plan-line:last-child{ border:0; }
+  .plan-line em{ font-style:normal; color:var(--accent-2); font-family:'Space Mono',monospace; font-size:12px; }
+  @media(max-width:800px){ .hub-grid{ grid-template-columns:1fr 1fr; } .hub-row{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -378,10 +396,10 @@
     <div class="hx-grid">
       <div class="hx-card">
         <h3>Hescuro im Gespräch</h3>
-        <p>Der Podcast der HESCURO Kliniken, den ich moderiere. Zu hören auf YouTube und Spotify.</p>
+        <p>Gesundheit, Medizin und die Menschen hinter HESCURO: Folgen über medizinische Themen, aktuelle Entwicklungen und Besuche in den Kliniken und Fachabteilungen. Ich moderiere den Podcast.</p>
         <div class="hx-actions">
-          <a class="btn-primary" href="https://www.youtube.com/c/HESCUROKLINIKEN" target="_blank" rel="noopener">Auf YouTube</a>
-          <!--SPOTIFY-->
+          <a class="btn-primary" href="https://youtube.com/playlist?list=PLJqc1YTj3sVk&si=po9cOSTkRWV068XG" target="_blank" rel="noopener">Auf YouTube</a>
+          <a class="btn-ghost" href="https://open.spotify.com/show/6NiM5m5vOb05Q0sDcbvSrR?si=ecd849cb08f94f05" target="_blank" rel="noopener">Auf Spotify</a>
         </div>
       </div>
       <div class="hx-card">
@@ -426,7 +444,24 @@
       <div class="stat"><div class="n">3</div><div class="l">KI-Schritte mit Claude</div></div>
       <div class="stat"><div class="n">0</div><div class="l">manuelle Planung pro Woche</div></div>
     </div>
-    <!--SCREENS-->
+    <div class="hub">
+      <div class="hub-top"><b>Gesundheits-Hub</b><span class="hub-note">Nachbau der Oberfläche mit Beispieldaten, keine echten Gesundheitsdaten</span></div>
+      <div class="hub-grid">
+        <div class="hub-tile"><div class="l">Gewicht</div><div class="v">78,4 <small>kg</small></div></div>
+        <div class="hub-tile"><div class="l">Kalorien heute</div><div class="v">2.140 <small>/ 2.600 kcal</small></div></div>
+        <div class="hub-tile"><div class="l">Einheiten diese Woche</div><div class="v">3 <small>/ 4</small></div></div>
+        <div class="hub-tile"><div class="l">Schlaf Ø</div><div class="v">7,2 <small>h</small></div></div>
+      </div>
+      <div class="hub-row">
+        <div class="hub-tile"><div class="l">Trainingsvolumen, letzte 7 Wochen (Beispiel)</div>
+          <div class="bars" style="margin-bottom:22px"><div style="height:45%"><span>W1</span></div><div style="height:60%"><span>W2</span></div><div style="height:52%"><span>W3</span></div><div style="height:74%"><span>W4</span></div><div style="height:68%"><span>W5</span></div><div style="height:85%"><span>W6</span></div><div style="height:78%"><span>W7</span></div></div></div>
+        <div class="hub-tile"><div class="l">Wochenplan (Beispiel)</div>
+          <div class="plan-line"><span>Mo</span><em>Oberkörper</em></div>
+          <div class="plan-line"><span>Mi</span><em>Unterkörper</em></div>
+          <div class="plan-line"><span>Fr</span><em>Ganzkörper</em></div>
+          <div class="plan-line"><span>Sa</span><em>Ausdauer</em></div></div>
+      </div>
+    </div>
   </section>
 
   <section class="block reveal" id="studium">
