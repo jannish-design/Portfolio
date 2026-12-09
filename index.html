@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jannis Heinig — Portfolio</title>
+<title>Jannis Heinig — KI-Marketing, Automation und Content</title>
+<meta name="description" content="Portfolio von Jannis Heinig: KI-Marketing bei den HESCURO Kliniken, eigene n8n-Automationen, Content für Gutefrage.net und den FC Schalke 04.">
+<meta property="og:title" content="Jannis Heinig — Portfolio">
+<meta property="og:description" content="KI-Marketing, eigene n8n-Automationen und Content Creation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
@@ -319,6 +322,20 @@
   .hero.v2{ justify-content:flex-start; }
   .hero.v2 .hero-inner{ padding:0 calc(5% - 5% + 0px); }
   @media(min-width:1000px){ .hero.v2 .hero-inner{ padding-left:calc((100% - 1200px)/2 + 0px); } }
+
+  .tasks{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .tasks li{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; color:var(--muted); font-size:13px; line-height:1.45; }
+  .tasks li b{ display:block; color:var(--paper); font-size:14px; margin-bottom:2px; }
+  .tools{ margin-top:34px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .tools span{ border:1px solid var(--line); border-radius:100px; padding:6px 13px; font-size:12.5px; color:var(--paper); }
+  .tools .tl{ border:0; padding:0 8px 0 0; font-family:'Space Mono',monospace; font-size:11px; color:var(--accent-2); letter-spacing:.15em; }
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .step{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .step .no{ font-family:'Space Mono',monospace; color:var(--accent-2); font-size:12px; }
+  .step b{ display:block; font-family:'Anton',sans-serif; text-transform:uppercase; font-weight:400; font-size:20px; margin:6px 0 8px; }
+  .step p{ margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+  @media(max-width:900px){ .steps{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:520px){ .tasks,.steps{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -344,7 +361,7 @@
         <div class="eyebrow">PORTFOLIO</div>
         <h1>JANNIS<br>HEINIG</h1>
         <div class="role">KI-MARKETING · MEDIENMANAGER</div>
-        <p class="tagline">Marketing mit Schwerpunkt KI bei den HESCURO Kliniken. Davor Content Creation bei Gutefrage.net und Social Media beim FC Schalke 04. Hier ist die Arbeit, nach Relevanz sortiert.</p>
+        <p class="tagline">Marketing mit Schwerpunkt KI bei den HESCURO Kliniken. Davor Content Creation bei Gutefrage.net und Social Media beim FC Schalke 04.</p>
         <div class="hero-chips">
           <span class="chip"><i>01</i>Vollzeit bei HESCURO</span>
           <span class="chip"><i>02</i>Eigene n8n-Automationen</span>
@@ -371,10 +388,20 @@
         <div>
           <div class="facts">
             <div class="fact"><b>ROLLE</b><span>Mitarbeiter Marketing, Schwerpunkt KI-Marketing</span></div>
-            <div class="fact"><b>STANDORT</b><span>HESCURO KLINIK Bad Bocklet</span></div>
             <div class="fact"><b>PODCAST</b><span>Moderation von „Hescuro im Gespräch“ auf YouTube und Spotify</span></div>
-            <div class="fact"><b>KI-PRAXIS</b><span>Wie ich KI in eigenen Projekten einsetze, zeigt das nächste Kapitel.</span></div>
+            
           </div>
+          <h3 class="subhead" style="margin:26px 0 14px">Das mache ich dort</h3>
+          <ul class="tasks">
+            <li><b>KI-Workflows</b>Automatisierungen für Marketingprozesse entwickeln</li>
+            <li><b>Generative KI</b>Texte, Bilder und Videos mit KI erstellen</li>
+            <li><b>Content</b>Website, Social Media und Newsletter</li>
+            <li><b>Kampagnen</b>zur Gewinnung von Patienten und Mitarbeitenden</li>
+            <li><b>Kennzahlen</b>Maßnahmen auswerten und optimieren</li>
+            <li><b>KI-Tools</b>neue Werkzeuge recherchieren und bewerten</li>
+            <li><b>Website-Relaunch</b>konzeptionell unterstützen</li>
+            <li><b>Marke und Strategie</b>Markenauftritt sichern, digitale Strategie mitentwickeln</li>
+          </ul>
           <div class="hx-actions"><button class="btn-primary go" data-go="automation">Eigene KI-Projekte ansehen →</button></div>
         </div>
         <div class="pod-card">
@@ -392,29 +419,32 @@
           </div>
         </div>
       </div>
+      <div class="tools"><span class="tl">WERKZEUGE</span><span>n8n</span><span>Claude und andere LLMs</span><span>Adobe</span><span>Canva</span><span>SEO</span><span>CRM-Systeme</span><span>LinkedIn</span></div>
       <div class="next-row"><span>Weiter im Pfad</span><button class="btn-ghost go" data-go="automation">02 Automation →</button></div>
     </section>
 
     <!-- 02 Automation -->
     <section class="chapter" id="ch-automation">
-      <div class="ch-head"><span class="tag">PRIVATES PROJEKT</span><h2>Trainingsplan-Autopilot</h2></div>
-      <p class="ch-lead">Ein persönlicher Trainingsplan, der sich jede Woche selbst schreibt und täglich an meine Tagesform anpasst. Gebaut mit n8n und Claude, bedient über Telegram und ein eigenes Web-Dashboard.</p>
-      <div class="stats top">
+      <div class="ch-head"><span class="tag">PRIVATE PROJEKTE</span><h2>Eigene Automationen</h2></div>
+      <p class="ch-lead">Zwei Workflows, die ich selbst mit n8n und Claude gebaut habe. Der Trainingsplan-Autopilot schreibt jede Woche einen Plan und passt ihn täglich an meine Tagesform an. Der Jobradar sucht dreimal am Tag nach Stellen und lässt eine KI prüfen, ob sie zu mir passen.</p>
+      
+      <div class="tabs" data-tabs>
+        <button class="on" data-tab="a-hub">Trainingsplan: Hub</button>
+        <button data-tab="a-flow">Trainingsplan: Ablauf</button>
+        <button data-tab="a-job">Jobradar</button>
+      </div>
+      <div class="pane show" id="a-hub">
+        <div class="stats top">
         <div class="stat"><div class="n">2</div><div class="l">verbundene Workflows</div></div>
         <div class="stat"><div class="n">85+</div><div class="l">Nodes im Autopilot</div></div>
         <div class="stat"><div class="n">3</div><div class="l">KI-Schritte mit Claude</div></div>
         <div class="stat"><div class="n">Täglich</div><div class="l">Check-in und Anpassung</div></div>
       </div>
-      <div class="tabs" data-tabs>
-        <button class="on" data-tab="a-hub">Der Hub in der App</button>
-        <button data-tab="a-flow">So funktioniert es</button>
-      </div>
-      <div class="pane show" id="a-hub">
         <div class="phone-wrap">
           <div class="phone" id="phone">
             <img class="on" src="hub1.jpg" alt="Gesundheits-Hub Übersicht" data-i="0">
-            <img src="hub2.jpg" alt="Gesundheits-Hub Training" data-i="1" loading="lazy">
-            <img src="hub3.jpg" alt="Gesundheits-Hub Ernährung" data-i="2" loading="lazy">
+            <img src="hub3.jpg" alt="Gesundheits-Hub Training" data-i="1" loading="lazy">
+            <img src="hub2.jpg" alt="Gesundheits-Hub Ernährung" data-i="2" loading="lazy">
           </div>
           <div>
             <div class="scr-list" id="scr-list">
@@ -456,6 +486,21 @@
       <div class="stat"><div class="n">3</div><div class="l">KI-Schritte mit Claude</div></div>
       <div class="stat"><div class="n">0</div><div class="l">manuelle Planung pro Woche</div></div>
     </div>
+      </div>
+      <div class="pane" id="a-job">
+        <div class="stats top">
+          <div class="stat"><div class="n">3x</div><div class="l">täglich automatisch</div></div>
+          <div class="stat"><div class="n">7</div><div class="l">Jobbörsen und Quellen</div></div>
+          <div class="stat"><div class="n">23</div><div class="l">Nodes im Workflow</div></div>
+          <div class="stat"><div class="n">1 bis 10</div><div class="l">Passungs-Score pro Anzeige</div></div>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="no">1</span><b>Suchen</b><p>Arbeitsagentur, Arbeitnow, Himalayas, Remote OK, Jobicy, Remotive und Google Jobs, mit Umkreis- und Remote-Suche.</p></div>
+          <div class="step"><span class="no">2</span><b>Filtern</b><p>Nur Anzeigen der letzten 14 Tage, Senior-Titel und fachfremde Treffer fliegen raus, bekannte Stellen werden übersprungen.</p></div>
+          <div class="step"><span class="no">3</span><b>Prüfen</b><p>Claude liest jede neue Anzeige und bewertet sie gegen mein Profil, mit Score und Begründung in einem Satz.</p></div>
+          <div class="step"><span class="no">4</span><b>Melden</b><p>Nur Treffer ab Score 6 kommen per Telegram. Alles Geprüfte wird gespeichert und nicht doppelt bewertet.</p></div>
+        </div>
+        <p class="ph-note">Gebaut als Praxisbeispiel dafür, wie sich ein Sprachmodell als Filter mit klaren Regeln in einen Prozess einbauen lässt.</p>
       </div>
       <div class="next-row"><button class="btn-ghost go" data-go="hescuro">← 01 HESCURO</button><button class="btn-ghost go" data-go="content">03 Content →</button></div>
     </section>
