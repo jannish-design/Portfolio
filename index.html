@@ -336,6 +336,24 @@
   .step p{ margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
   @media(max-width:900px){ .steps{ grid-template-columns:1fr 1fr; } }
   @media(max-width:520px){ .tasks,.steps{ grid-template-columns:1fr; } }
+
+  .sim{ display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:center; }
+  .sim-in{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; display:grid; gap:22px; }
+  .sim-in label,.sim-grp>span{ display:block; font-size:13.5px; color:var(--muted); }
+  .sim-in label b{ color:var(--paper); margin-left:6px; }
+  .sim-in input[type=range]{ width:100%; margin-top:10px; accent-color:var(--accent); }
+  .sim-grp>span{ margin-bottom:10px; }
+  .seg{ display:flex; gap:8px; }
+  .seg button{ flex:1; background:var(--panel-2); border:1px solid var(--line); color:var(--muted); border-radius:10px; padding:9px 0; font:600 13px 'Inter',sans-serif; cursor:pointer; }
+  .seg button.on{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .sim-out{ text-align:center; }
+  .ring{ --p:68; --c:#F0A03C; width:190px; height:190px; border-radius:50%; margin:0 auto 18px; background:conic-gradient(var(--c) calc(var(--p)*1%), var(--panel-2) 0); display:flex; align-items:center; justify-content:center; transition:background .3s; }
+  .ring-in{ width:150px; height:150px; border-radius:50%; background:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .ring-in b{ font-family:'Anton',sans-serif; font-weight:400; font-size:54px; line-height:1; }
+  .ring-in span{ font-size:10.5px; letter-spacing:.18em; color:var(--muted); margin-top:6px; }
+  .sim-out h3{ font-size:26px; margin-bottom:8px; }
+  .sim-out p{ color:var(--muted); font-size:14.5px; line-height:1.6; max-width:380px; margin:0 auto; }
+  @media(max-width:800px){ .sim{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -393,9 +411,11 @@
           </div>
           <h3 class="subhead" style="margin:26px 0 14px">Das mache ich dort</h3>
           <ul class="tasks">
-            <li><b>KI-Workflows</b>Automatisierungen für Marketingprozesse entwickeln</li>
+            <li><b>Website-Content</b>Texte und Inhalte für die Website, dazu Social Media</li>
+            <li><b>Videoproduktion</b>Videos drehen, produzieren und schneiden</li>
+            <li><b>Fotografie</b>eigene Fotos für Website und Kanäle</li>
             <li><b>Generative KI</b>Texte, Bilder und Videos mit KI erstellen</li>
-            <li><b>Content</b>Website, Social Media und Newsletter</li>
+            <li><b>KI-Workflows</b>Automatisierungen für Marketingprozesse entwickeln</li>
             <li><b>Kampagnen</b>zur Gewinnung von Patienten und Mitarbeitenden</li>
             <li><b>Kennzahlen</b>Maßnahmen auswerten und optimieren</li>
             <li><b>KI-Tools</b>neue Werkzeuge recherchieren und bewerten</li>
@@ -419,19 +439,19 @@
           </div>
         </div>
       </div>
-      <div class="tools"><span class="tl">WERKZEUGE</span><span>n8n</span><span>Claude und andere LLMs</span><span>Adobe</span><span>Canva</span><span>SEO</span><span>CRM-Systeme</span><span>LinkedIn</span></div>
+      <div class="tools"><span class="tl">WERKZEUGE</span><span>n8n</span><span>Claude und andere LLMs</span><span>Adobe</span><span>Canva</span><span>SEO- und GEO-Tools wie Semrush</span><span>CRM-Systeme</span></div>
       <div class="next-row"><span>Weiter im Pfad</span><button class="btn-ghost go" data-go="automation">02 Automation →</button></div>
     </section>
 
     <!-- 02 Automation -->
     <section class="chapter" id="ch-automation">
-      <div class="ch-head"><span class="tag">PRIVATE PROJEKTE</span><h2>Eigene Automationen</h2></div>
-      <p class="ch-lead">Zwei Workflows, die ich selbst mit n8n und Claude gebaut habe. Der Trainingsplan-Autopilot schreibt jede Woche einen Plan und passt ihn täglich an meine Tagesform an. Der Jobradar sucht dreimal am Tag nach Stellen und lässt eine KI prüfen, ob sie zu mir passen.</p>
+      <div class="ch-head"><span class="tag">PRIVATES PROJEKT</span><h2>Trainingsplan-Autopilot</h2></div>
+      <p class="ch-lead">Ein persönlicher Trainingsplan, der sich jede Woche selbst schreibt und täglich an meine Tagesform anpasst. Gebaut mit n8n und Claude, bedient über Telegram und ein eigenes Web-Dashboard.</p>
       
       <div class="tabs" data-tabs>
         <button class="on" data-tab="a-hub">Trainingsplan: Hub</button>
         <button data-tab="a-flow">Trainingsplan: Ablauf</button>
-        <button data-tab="a-job">Jobradar</button>
+        <button data-tab="a-sim">Selbst ausprobieren</button>
       </div>
       <div class="pane show" id="a-hub">
         <div class="stats top">
@@ -487,20 +507,21 @@
       <div class="stat"><div class="n">0</div><div class="l">manuelle Planung pro Woche</div></div>
     </div>
       </div>
-      <div class="pane" id="a-job">
-        <div class="stats top">
-          <div class="stat"><div class="n">3x</div><div class="l">täglich automatisch</div></div>
-          <div class="stat"><div class="n">7</div><div class="l">Jobbörsen und Quellen</div></div>
-          <div class="stat"><div class="n">23</div><div class="l">Nodes im Workflow</div></div>
-          <div class="stat"><div class="n">1 bis 10</div><div class="l">Passungs-Score pro Anzeige</div></div>
+      <div class="pane" id="a-sim">
+        <p class="acc-text">Vereinfachte Simulation der Tagesentscheidung. Im echten Workflow bewertet Claude Schlaf, Puls, Check-in und Belastung im Zusammenhang, hier steht stattdessen eine feste Faustformel.</p>
+        <div class="sim">
+          <div class="sim-in">
+            <label>Schlaf letzte Nacht: <b id="sl-v">7,0 h</b><input type="range" id="sl" min="4" max="9" step="0.5" value="7"></label>
+            <label>Ruhepuls zum 14-Tage-Schnitt: <b id="pu-v">±0 bpm</b><input type="range" id="pu" min="-5" max="10" step="1" value="0"></label>
+            <div class="sim-grp"><span>Befinden laut Check-in</span><div class="seg" id="feel"><button data-v="0">Müde</button><button class="on" data-v="12">Normal</button><button data-v="20">Fit</button></div></div>
+            <div class="sim-grp"><span>Trainingstage der letzten 3 Tage</span><div class="seg" id="load"><button data-v="20">0</button><button data-v="16">1</button><button class="on" data-v="10">2</button><button data-v="3">3</button></div></div>
+          </div>
+          <div class="sim-out">
+            <div class="ring" id="ring"><div class="ring-in"><b id="sc">68</b><span>BEREITSCHAFT</span></div></div>
+            <h3 id="dec">Moderat trainieren</h3>
+            <p id="dec-t"></p>
+          </div>
         </div>
-        <div class="steps">
-          <div class="step"><span class="no">1</span><b>Suchen</b><p>Arbeitsagentur, Arbeitnow, Himalayas, Remote OK, Jobicy, Remotive und Google Jobs, mit Umkreis- und Remote-Suche.</p></div>
-          <div class="step"><span class="no">2</span><b>Filtern</b><p>Nur Anzeigen der letzten 14 Tage, Senior-Titel und fachfremde Treffer fliegen raus, bekannte Stellen werden übersprungen.</p></div>
-          <div class="step"><span class="no">3</span><b>Prüfen</b><p>Claude liest jede neue Anzeige und bewertet sie gegen mein Profil, mit Score und Begründung in einem Satz.</p></div>
-          <div class="step"><span class="no">4</span><b>Melden</b><p>Nur Treffer ab Score 6 kommen per Telegram. Alles Geprüfte wird gespeichert und nicht doppelt bewertet.</p></div>
-        </div>
-        <p class="ph-note">Gebaut als Praxisbeispiel dafür, wie sich ein Sprachmodell als Filter mit klaren Regeln in einen Prozess einbauen lässt.</p>
       </div>
       <div class="next-row"><button class="btn-ghost go" data-go="hescuro">← 01 HESCURO</button><button class="btn-ghost go" data-go="content">03 Content →</button></div>
     </section>
@@ -880,6 +901,31 @@ const lightbox = document.getElementById('lightbox');
     const f=document.createElement('iframe'); f.src='https://open.spotify.com/embed/show/6NiM5m5vOb05Q0sDcbvSrR?utm_source=generator&theme=0';
     f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'; f.loading='lazy'; f.title='Hescuro im Gespräch auf Spotify'; m.style.aspectRatio='auto'; m.style.height='352px'; m.appendChild(f);
   });
+})();
+
+(function(){
+  const sl=document.getElementById('sl'), pu=document.getElementById('pu');
+  if(!sl) return;
+  let feel=12, load=10;
+  const D=[[75,'Voll trainieren','#3DDC84','Gut erholt: Die Einheit läuft wie geplant, auch das schwere Top-Set bleibt drin.'],[55,'Moderat trainieren','#F0A03C','Solide, aber nicht frisch: Gewichte halten, Volumen leicht senken, mehr Reserve in den Sätzen lassen.'],[35,'Leicht trainieren','#F07A3C','Erholung fehlt: kurze, lockere Einheit oder Mobility statt der schweren Arbeit.'],[0,'Erholung','#E5534B','Heute zählt Regeneration: Einheit verschieben, der Plan rutscht einen Tag.']];
+  function calc(){
+    const s=parseFloat(sl.value), p=parseInt(pu.value,10);
+    const a=Math.max(0,Math.min(1,(s-4.5)/3.5))*35;
+    const c=p<=0?25:25*(1-Math.min(p,8)/8);
+    const score=Math.round(a+c+feel+load);
+    const d=D.find(x=>score>=x[0]);
+    document.getElementById('sl-v').textContent=s.toFixed(1).replace('.',',')+' h';
+    document.getElementById('pu-v').textContent=(p>0?'+':p<0?'−':'±')+Math.abs(p)+' bpm';
+    document.getElementById('sc').textContent=score;
+    const r=document.getElementById('ring'); r.style.setProperty('--p',score); r.style.setProperty('--c',d[2]);
+    document.getElementById('dec').textContent=d[1]; document.getElementById('dec-t').textContent=d[3];
+  }
+  sl.addEventListener('input',calc); pu.addEventListener('input',calc);
+  [['feel',v=>feel=v],['load',v=>load=v]].forEach(([id,set])=>{
+    const g=document.getElementById(id);
+    g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); set(parseInt(b.dataset.v,10)); calc(); }));
+  });
+  calc();
 })();
 
 </script>
