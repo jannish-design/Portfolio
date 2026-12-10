@@ -105,7 +105,7 @@ footer .cta{justify-content:center}
 const tl=[...document.querySelectorAll('.tl')],fs=[...document.querySelectorAll('.f')],chips=[...document.querySelectorAll('.chip')],cnt=document.getElementById('cnt');let cur='all';
 function apply(){tl.forEach(t=>{const m=cur==='all'||t.dataset.tags.split(' ').includes(cur);t.classList.toggle('dim',!m);t.classList.toggle('hit',cur!=='all'&&m);});
 fs.forEach(b=>b.classList.toggle('on',b.dataset.f===cur));chips.forEach(b=>b.classList.toggle('on',cur!=='all'&&b.dataset.f===cur));
-const n=cur==='all'?tl.length:tl.filter(t=>!t.classList.contains('dim')).length;cnt.textContent=cur==='all'?tl.length+' Einträge':n+' von '+tl.length+' Eintränen';}
+const n=cur==='all'?tl.length:tl.filter(t=>!t.classList.contains('dim')).length;cnt.textContent=cur==='all'?tl.length+' Einträge':n+' von '+tl.length+' Einträgen';}
 function set(v){cur=(cur===v&&v!=='all')?'all':v;apply();}
 fs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.f)));
 chips.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.f);document.getElementById('werdegang').scrollIntoView({behavior:'smooth'});}));
