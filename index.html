@@ -334,6 +334,8 @@
   .step .no{ font-family:'Space Mono',monospace; color:var(--accent-2); font-size:12px; }
   .step b{ display:block; font-family:'Anton',sans-serif; text-transform:uppercase; font-weight:400; font-size:20px; margin:6px 0 8px; }
   .step p{ margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
+  .steps3{ grid-template-columns:repeat(3,1fr); }
+  @media(max-width:900px){ .steps3{ grid-template-columns:1fr; } }
   @media(max-width:900px){ .steps{ grid-template-columns:1fr 1fr; } }
   @media(max-width:520px){ .tasks,.steps{ grid-template-columns:1fr; } }
 
@@ -393,7 +395,7 @@
 
   <div class="chapters" id="chapters">
     <button class="chap" data-ch="hescuro"><span class="no">01</span><span class="bd">AKTUELL</span><span class="ti">HESCURO</span><span class="su">Marketing mit KI-Schwerpunkt und der Podcast, den ich moderiere</span></button>
-    <button class="chap" data-ch="automation"><span class="no">02</span><span class="ti">Automation</span><span class="su">Selbst gebaut: n8n und Claude als persönlicher Trainingsplan</span></button>
+    <button class="chap" data-ch="automation"><span class="no">02</span><span class="ti">Automation</span><span class="su">Selbst gebaut mit n8n: Pressespiegel, News-Monitoring, Trainingsplan</span></button>
     <button class="chap" data-ch="content"><span class="no">03</span><span class="ti">Content</span><span class="su">Grafiken, Reels und Social Media für Gutefrage.net und Schalke 04</span></button>
     <button class="chap" data-ch="studium"><span class="no">04</span><span class="ti">Studium</span><span class="su">Bachelorarbeit, Podcast-Projekte und Produktbroschüre</span></button>
   </div>
@@ -413,7 +415,7 @@
           </div>
           <h3 class="subhead" style="margin:26px 0 14px">Das mache ich dort</h3>
           <ul class="tasks">
-            <li><b>KI-Workflows</b>wiederkehrende Marketingprozesse mit n8n und LLMs automatisieren</li>
+            <li><b>KI-Workflows</b>Pressespiegel und News-Monitoring mit Fachbeitrag laufen automatisch in n8n. <a href="#automation" class="go" data-go="automation" style="color:var(--accent-2)">Details ansehen</a></li>
             <li><b>KI-Tools</b>neue Werkzeuge recherchieren, bewerten und im Team einführen</li>
             <li><b>Generative KI</b>Texte, Bilder und Videos mit KI erstellen</li>
             <li><b>Website-Content</b>Texte und Inhalte für die Website, dazu Social Media</li>
@@ -424,7 +426,7 @@
             <li><b>Website-Relaunch</b>konzeptionell unterstützen</li>
             <li><b>Marke und Strategie</b>Markenauftritt sichern, digitale Strategie mitentwickeln</li>
           </ul>
-          <div class="hx-actions"><button class="btn-primary go" data-go="automation">Eigene KI-Projekte ansehen →</button></div>
+          <div class="hx-actions"><button class="btn-primary go" data-go="automation">KI-Workflows ansehen →</button></div>
         </div>
         <div class="pod-card">
           <div class="pod-media" id="pod-media">
@@ -447,15 +449,32 @@
 
     <!-- 02 Automation -->
     <section class="chapter" id="ch-automation">
-      <div class="ch-head"><span class="tag">PRIVATES PROJEKT</span><h2>Trainingsplan-Autopilot</h2></div>
-      <p class="ch-lead">Ein persönlicher Trainingsplan, der sich jede Woche selbst schreibt und täglich an meine Tagesform anpasst. Gebaut mit n8n und Claude, bedient über Telegram und ein eigenes Web-Dashboard.</p>
+      <div class="ch-head"><span class="tag">AUTOMATION</span><h2>Workflows in n8n</h2></div>
+      <p class="ch-lead">Zwei Automationen, die bei HESCURO laufen, und ein privates Projekt: ein Trainingsplan, der sich jede Woche selbst schreibt und täglich an meine Tagesform anpasst. Gebaut mit n8n, bedient über Telegram und ein eigenes Web-Dashboard.</p>
       
       <div class="tabs" data-tabs>
-        <button class="on" data-tab="a-hub">Trainingsplan: Hub</button>
+        <button class="on" data-tab="a-work">Bei HESCURO</button>
+        <button data-tab="a-hub">Trainingsplan: Hub</button>
         <button data-tab="a-flow">Trainingsplan: Ablauf</button>
         <button data-tab="a-sim">Selbst ausprobieren</button>
       </div>
-      <div class="pane show" id="a-hub">
+      <div class="pane show" id="a-work">
+        <p class="acc-text">Zwei Workflows, die ich für das Marketing der HESCURO Kliniken gebaut habe. Sie laufen jeden Morgen von allein.</p>
+        <h3 class="subhead" style="margin:6px 0 14px">Pressespiegel-Automation</h3>
+        <div class="steps steps3">
+          <div class="step"><span class="no">01</span><b>Suche</b><p>Jeden Morgen durchsucht der Workflow Zeitungsartikel und Zeitungsportale nach festgelegten Stichwörtern.</p></div>
+          <div class="step"><span class="no">02</span><b>Auswertung</b><p>Für jeden Treffer entstehen ein kurzer Teaser und eine Zusammenfassung, dazu der Link zum Artikel.</p></div>
+          <div class="step"><span class="no">03</span><b>Mail ans Team</b><p>Das Team bekommt eine Mail mit den Treffern. Gab es keine Erwähnung, steht dort, dass HESCURO heute in keiner Zeitung vorkam.</p></div>
+        </div>
+        <h3 class="subhead" style="margin:30px 0 14px">News-Monitoring mit automatischem Fachbeitrag</h3>
+        <div class="steps steps3">
+          <div class="step"><span class="no">01</span><b>Monitoring</b><p>Jeden Morgen sucht der Workflow zu einem festgelegten Thema nach neuen Meldungen.</p></div>
+          <div class="step"><span class="no">02</span><b>Entscheidung</b><p>Gibt es nichts Neues, passiert nichts. Bei neuen Meldungen startet der nächste Schritt.</p></div>
+          <div class="step"><span class="no">03</span><b>Fachbeitrag</b><p>Ein KI-Modell schreibt aus den Meldungen einen Fachbeitrag, den das Team auf der Website veröffentlichen kann.</p></div>
+        </div>
+        <div class="hx-actions" style="margin-top:26px"><button class="btn-ghost go" data-go="hescuro">← Zurück zu HESCURO</button></div>
+      </div>
+      <div class="pane" id="a-hub">
         <div class="stats top">
         <div class="stat"><div class="n">2</div><div class="l">verbundene Workflows</div></div>
         <div class="stat"><div class="n">85+</div><div class="l">Nodes im Autopilot</div></div>
