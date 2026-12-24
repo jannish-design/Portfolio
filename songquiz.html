@@ -112,6 +112,7 @@ svg{ display:block; }
 #customWrap p{ color:var(--mut); margin-top:6px; }
 .go{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px; }
 #error{ background:var(--ink); color:var(--white); border-radius:14px; padding:13px 16px; font-weight:700; }
+.go .btn{ flex:1 1 200px; }
 .btn{ min-height:56px; padding:0 30px; border-radius:16px; background:var(--white); color:var(--ink); font-weight:900; font-size:18px; box-shadow:0 6px 0 var(--ink); display:inline-flex; align-items:center; justify-content:center; gap:10px; transition:transform .1s,box-shadow .1s; }
 .btn:hover{ transform:translateY(-1px); box-shadow:0 7px 0 var(--ink); }
 .btn:active{ transform:translateY(5px); box-shadow:0 1px 0 var(--ink); }
@@ -178,6 +179,27 @@ svg{ display:block; }
 .card.right{ background:var(--ok); }
 .foot{ position:relative; z-index:2; min-height:62px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 22px; margin-top:auto; }
 .foot a,.log a{ color:inherit; font-weight:700; }
+
+/* Freie Antwort: Eingabe steht oben, damit die iPad-Tastatur sie nicht verdeckt */
+#app[data-type] #cards{ order:1; } #app[data-view="play"] .stage{ overflow:clip; }
+#app[data-type] .deck{ order:2; transition:none; } #app[data-type] .foot{ display:none; }
+#app[data-type] .num{ font-size:calc(var(--d)*.17); }
+#cards.free{ display:block; max-width:640px; }
+#app[data-type] #cards.free{ min-height:0; }
+.write{ display:grid; gap:10px; }
+.line{ position:relative; }
+.line input{ width:100%; height:64px; border:4px solid var(--ink); border-radius:16px; background:var(--white); color:var(--ink); font-weight:900; font-size:22px; padding:0 84px 0 18px; }
+.line input:focus-visible{ outline-offset:2px; }
+.line input.no{ animation:shake .3s; }
+@keyframes shake{ 25%{ transform:translateX(-8px); } 75%{ transform:translateX(8px); } }
+.line .left{ position:absolute; right:18px; top:0; line-height:64px; color:var(--ink); font-weight:900; font-variant-numeric:tabular-nums; }
+.bar{ height:10px; border-radius:5px; background:rgb(23 18 59/.25); overflow:hidden; }
+.bar i{ display:block; height:100%; background:var(--ink); transform:scaleX(var(--f,1)); transform-origin:0 0; }
+.hint{ font-family:var(--disp); font-size:22px; letter-spacing:.06em; } .hint:empty{ display:none; }
+.write .row{ display:flex; gap:10px; } .write .btn{ flex:1 1 0; padding:0 10px; font-size:17px; min-height:52px; }
+.write .btn:disabled{ opacity:.5; }
+.mic.on{ background:var(--ink); color:var(--white); }
+.tell{ min-height:24px; font-weight:700; }
 
 /* ---------- Ergebnis ---------- */
 #vEnd{ flex:1; width:100%; max-width:860px; margin:0 auto; padding:8px 28px 40px; display:flex; flex-direction:column; justify-content:center; gap:22px; }
@@ -272,6 +294,8 @@ input[type=range]{ width:100%; height:32px; accent-color:var(--blue); }
   #app[data-view="play"] .who{ display:grid; grid-template-columns:1fr auto; align-items:center; gap:0 8px; text-align:left; } #app[data-view="play"] .who .score{ font-size:26px; } #app[data-view="play"] .who .note{ grid-column:1/-1; min-height:18px; font-size:13px; line-height:18px; }
   #app[data-view="play"] .buzzer{ --s:min(112px,17dvh); } .jokers button{ min-height:44px; }
 }
+@media (max-width:820px){ .line input{ height:54px; font-size:19px; } .line .left{ line-height:54px; } .write{ gap:7px; } .write .btn{ min-height:46px; font-size:15px; } }
+@media (max-width:820px) and (max-height:900px){ #app[data-type] .deck{ display:none; } }
 /* Handy im Querformat */
 @media (max-height:520px) and (min-width:560px){
   #app:not([data-view="setup"]){ grid-template-columns:150px minmax(0,1fr) 150px; grid-template-rows:1fr; }
@@ -285,6 +309,7 @@ input[type=range]{ width:100%; height:32px; accent-color:var(--blue); }
   .pips,.head{ grid-column:1/-1; } .head{ min-height:52px; gap:0; } .head h2{ font-size:20px; -webkit-line-clamp:1; } .head p{ font-size:14px; }
   .deck{ grid-row:3/5; } #cards{ grid-template-columns:1fr 1fr; gap:8px; margin:0; align-content:start; } #cards.three{ grid-template-columns:1fr; } #cards.three .key{ display:grid; } #cards.three small{ display:none; } #cards.three .card{ flex-direction:row; align-items:center; justify-content:flex-start; min-height:44px; }
   .card{ min-height:56px; padding:5px 8px; } .card b{ font-size:14px; } .card small{ font-size:13px; } .card .key{ width:24px; height:24px; }
+  #app[data-type] .deck,#app[data-type] .foot,#app[data-type] .pips{ display:none; } #app[data-type] #cards{ grid-column:1/-1; justify-self:center; } .foot #store{ display:none; }
   .foot{ min-height:46px; } .foot .btn{ min-height:44px; font-size:16px; padding:0 20px; }
   #app[data-big] .deck{ transform:none; grid-column:1/-1; justify-self:center; } #app[data-big] #cards,#app[data-big] .foot:not(:has(#next:not([hidden]))){ display:none; }
   .duo{ grid-template-columns:1fr; }
@@ -302,6 +327,7 @@ input[type=range]{ width:100%; height:32px; accent-color:var(--blue); }
   <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3c0 3 1.500 5 4 5M17 6h4c0 3-1.500 5-4 5M12 15v5M8 20h8"/></symbol>
   <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 13 5 5 9-11"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
   <symbol id="i-no" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
 
@@ -317,12 +343,13 @@ input[type=range]{ width:100%; height:32px; accent-color:var(--blue); }
     </header>
 
     <form id="vSetup">
-      <div><h1>Was legen wir auf?</h1><p class="lead">Die Platte läuft, ihr hört zu. Wer den Song erkennt, buzzert und hat 5 Sekunden für die richtige Antwort.</p></div>
+      <div><h1>Was legen wir auf?</h1><p class="lead" id="lead"></p></div>
       <div class="crate" id="crate" role="group" aria-label="Musik auswählen, mehrere möglich"></div>
-      <div id="customWrap" hidden><label class="lab" for="custom">Eure Künstler</label><textarea id="custom" rows="2" placeholder="Queen, Cro, Coldplay, Peter Fox"></textarea><p>Mit Komma trennen. Ohne weitere Platte braucht ihr mindestens 4.</p></div>
+      <div id="customWrap" hidden><label class="lab" for="custom">Eure Künstler</label><textarea id="custom" rows="2" placeholder="Queen, Cro, Coldplay, Peter Fox"></textarea><p>Mit Komma trennen. Mit 5 oder mehr Künstlern bleibt es abwechslungsreich.</p></div>
       <p id="error" role="alert" hidden></p>
       <div class="go">
         <div><span class="lab" id="lenLab">Runden</span><div class="seg" id="lens" role="radiogroup" aria-labelledby="lenLab"></div></div>
+        <div><span class="lab" id="typeLab">Antworten</span><div class="seg" id="types" role="radiogroup" aria-labelledby="typeLab"></div></div>
         <button class="btn" id="start">Platte auflegen</button>
       </div>
     </form>
@@ -362,15 +389,15 @@ input[type=range]{ width:100%; height:32px; accent-color:var(--blue); }
   <label class="vol"><span>Effekte</span><input type="range" id="volS" min="0" max="100"></label>
   <div class="acts"><button class="btn" id="mClose" type="button" autofocus>Schließen</button><button class="btn sec" id="mQuit" type="button">Spiel abbrechen</button></div>
   <h3>Buzzern und antworten</h3>
-  <ul><li>Links buzzert mit A, rechts mit L. Auf dem Touchscreen einfach auf den Buzzer tippen.</li><li>Antworten mit den Tasten 1 bis 4 oder per Tippen. Ihr habt 5 Sekunden.</li></ul>
+  <ul><li>Links buzzert mit A, rechts mit L. Auf dem Touchscreen einfach auf den Buzzer tippen.</li><li><b>Auswählen:</b> Antworten mit den Tasten 1 bis 4 oder per Tippen. Ihr habt 5 Sekunden.</li><li><b>Frei antworten:</b> Titel eintippen oder sprechen. Ihr habt 25 Sekunden und beliebig viele Versuche. Kleine Tippfehler zählen nicht. Mit „Weiß nicht“ gebt ihr ab.</li></ul>
   <h3>Punkte</h3>
   <ul><li>Jeder Song startet bei 500 Punkten. Je weiter die Nadel wandert, desto weniger gibt es, nach 20 Sekunden noch 100.</li><li>Falsch oder zu langsam kostet 100 Punkte. Danach darf der Gegner für halbe Punkte klauen, ohne Risiko.</li><li>Ab drei richtigen Antworten in Folge gibt es jeweils 100 Punkte extra.</li></ul>
   <h3>Joker, je einmal pro Spiel</h3>
-  <ul><li><b>50:50</b> (Q oder P) streicht nach dem Buzzern zwei falsche Antworten.</li><li><b>Risiko</b> (W oder O) verdoppelt nach dem Buzzern Gewinn und Verlust.</li><li><b>Sperre</b> (E oder I) blockiert den Buzzer des Gegners für 4 Sekunden, solange die Platte läuft.</li></ul>
+  <ul><li><b>50:50</b> (Q oder P) streicht nach dem Buzzern zwei falsche Antworten. Beim freien Antworten zeigt er stattdessen die Anfangsbuchstaben.</li><li><b>Risiko</b> (W oder O) verdoppelt nach dem Buzzern Gewinn und Verlust.</li><li><b>Sperre</b> (E oder I) blockiert den Buzzer des Gegners für 4 Sekunden, solange die Platte läuft.</li></ul>
   <h3>Sonderrunden und Finale</h3>
   <ul><li>In jeder dritten Runde sucht sich der Spieler mit weniger Punkten eine Sonderrunde aus.</li><li>Vor dem Finale setzt jeder Punkte. Wer buzzert, gewinnt oder verliert seinen Einsatz zusätzlich.</li><li>Bei Gleichstand gibt es ein Stechen.</li></ul>
   <h3>Musik und Daten</h3>
-  <p>Die Hörproben und Cover kommen von Apple. Dafür verbindet sich dein Browser beim Start mit Apple-Servern. Namen und Bestenliste bleiben auf diesem Gerät.</p>
+  <p>Die Hörproben und Cover kommen von Apple. Dafür verbindet sich dein Browser beim Start mit Apple-Servern. Namen und Bestenliste bleiben auf diesem Gerät. Beim Sprechen wertet der Anbieter deines Browsers die Aufnahme aus, auf dem iPad also Apple.</p>
 </dialog>
 
 <dialog id="dHall" aria-labelledby="hTitle">
@@ -382,7 +409,7 @@ input[type=range]{ width:100%; height:32px; accent-color:var(--blue); }
 <script>
 'use strict';
 /* ================= Einstellungen: hier lässt sich das Spiel anpassen ================= */
-const CFG = { answerMs:5000, listenMs:20000, max:500, min:100, penalty:100, streakFrom:3, streakBonus:100, snippetMs:2000, lockMs:4000, artistsPerGame:10, songsPerArtist:8, stakes:[100,300,500] };
+const CFG = { answerMs:5000, typeMs:25000, listenMs:20000, max:500, min:100, penalty:100, streakFrom:3, streakBonus:100, snippetMs:2000, lockMs:4000, artistsPerGame:10, songsPerArtist:8, stakes:[100,300,500] };
 const CATS = [
   { n:'Deutsche Hits', bg:'#FF5B45', art:'<path d="M28 42v24a22 22 0 0 0 44 0V42" fill="none" stroke="#17123B" stroke-width="16"/><circle cx="37" cy="21" r="9" fill="#FFD640"/><circle cx="63" cy="21" r="9" fill="#FFD640"/>', a:['Cro','Peter Fox','Die Ärzte','Die Toten Hosen','Nena','Herbert Grönemeyer','AnnenMayKantereit','Mark Forster','Sido','Apache 207','Nina Chuba','Rammstein','Tim Bendzko','Wir sind Helden'] },
   { n:'80er und 90er', bg:'#17B8A6', art:'<rect x="12" y="26" width="76" height="50" rx="6" fill="#17123B"/><rect x="20" y="33" width="60" height="26" rx="3" fill="#FFD640"/><circle cx="36" cy="46" r="8" fill="#17123B"/><circle cx="64" cy="46" r="8" fill="#17123B"/><circle cx="36" cy="46" r="3" fill="#fff"/><circle cx="64" cy="46" r="3" fill="#fff"/><path d="M30 76l5-11h30l5 11z" fill="#FF92C9"/>', a:['Queen','Michael Jackson','Madonna','a-ha','Nirvana','Backstreet Boys','Britney Spears','Whitney Houston','Depeche Mode','Oasis','Spice Girls','Roxette','Bon Jovi','Eurythmics'] },
@@ -393,6 +420,23 @@ const CATS = [
   { n:'Schlager', bg:'#FFB3A7', art:'<path d="M46 50 66 88" stroke="#17123B" stroke-width="13" stroke-linecap="round"/><circle cx="37" cy="33" r="22" fill="#2A3BE8"/><path d="M18 43l37-20M22 49l37-18M18 33l28-20M27 14l25 37M20 24l24 31" stroke="#fff" stroke-width="2.500"/>', a:['Helene Fischer','Andrea Berg','DJ Ötzi','Wolfgang Petry','Roland Kaiser','Udo Jürgens','Jürgen Drews','Matthias Reim','Vanessa Mai','Mickie Krause','Maite Kelly','Beatrice Egli'] },
   { n:'Eigene', bg:'#fff', custom:true, art:'<circle cx="50" cy="50" r="34" fill="none" stroke="#2A3BE8" stroke-width="5" stroke-dasharray="9 8"/><path d="M50 32v36M32 50h36" stroke="#2A3BE8" stroke-width="9" stroke-linecap="round"/>' }
 ];
+// Einordnung für passende falsche Antworten: Sprache, Genre, Stimme (m, f, x = gemischt), typisches Jahr
+const TAGS = Object.fromEntries(`
+Cro de rap m 2014|Peter Fox de rap m 2010|Sido de rap m 2012|Apache 207 de rap m 2021|Nina Chuba de rap f 2023
+Die Ärzte de rock m 2000|Die Toten Hosen de rock m 2005|Rammstein de rock m 2004|AnnenMayKantereit de rock m 2018
+Nena de pop f 1984|Herbert Grönemeyer de pop m 1995|Mark Forster de pop m 2016|Tim Bendzko de pop m 2013|Wir sind Helden de pop f 2004
+Helene Fischer de schlager f 2014|Andrea Berg de schlager f 2005|Vanessa Mai de schlager f 2017|Maite Kelly de schlager f 2018|Beatrice Egli de schlager f 2016
+DJ Ötzi de schlager m 2005|Wolfgang Petry de schlager m 1996|Roland Kaiser de schlager m 1990|Udo Jürgens de schlager m 1978|Jürgen Drews de schlager m 1995|Matthias Reim de schlager m 1992|Mickie Krause de schlager m 2008
+Michael Jackson en pop m 1985|a-ha en pop m 1986|Depeche Mode en pop m 1989|Backstreet Boys en pop m 1998
+Madonna en pop f 1988|Whitney Houston en pop f 1988|Eurythmics en pop f 1985|Roxette en pop f 1990|Spice Girls en pop f 1997|Britney Spears en pop f 2001
+Harry Styles en pop m 2020|The Weeknd en pop m 2018|Ed Sheeran en pop m 2016|Bruno Mars en pop m 2013|Post Malone en pop m 2018|Black Eyed Peas en pop x 2007
+Rihanna en pop f 2009|Shakira en pop f 2006|Beyoncé en pop f 2008|Nelly Furtado en pop f 2006|Avril Lavigne en pop f 2004|Lady Gaga en pop f 2010|Katy Perry en pop f 2011
+Dua Lipa en pop f 2019|Billie Eilish en pop f 2020|Taylor Swift en pop f 2016|Olivia Rodrigo en pop f 2022|Sabrina Carpenter en pop f 2024|Ariana Grande en pop f 2017|Miley Cyrus en pop f 2015|Adele en pop f 2013|Doja Cat en pop f 2021
+Queen en rock m 1979|Bon Jovi en rock m 1988|AC/DC en rock m 1980|Metallica en rock m 1990|Guns N' Roses en rock m 1989|The Rolling Stones en rock m 1970|Led Zeppelin en rock m 1972|Aerosmith en rock m 1990|U2 en rock m 1990
+Nirvana en rock m 1992|Oasis en rock m 1996|Red Hot Chili Peppers en rock m 2000|Foo Fighters en rock m 2002|Green Day en rock m 2002|Linkin Park en rock m 2003|Coldplay en rock m 2006|The Killers en rock m 2005|Gorillaz en rock m 2005|Muse en rock m 2006|The White Stripes en rock m 2003|Kings of Leon en rock m 2008|Arctic Monkeys en rock m 2010
+Eminem en rap m 2003|50 Cent en rap m 2004|Snoop Dogg en rap m 2000|2Pac en rap m 1996|OutKast en rap m 2002|Wu-Tang Clan en rap m 1996|JAY-Z en rap m 2005|Kanye West en rap m 2008
+Kendrick Lamar en rap m 2016|Drake en rap m 2016|Travis Scott en rap m 2018|Macklemore & Ryan Lewis en rap m 2013|Missy Elliott en rap f 2003|Nicki Minaj en rap f 2013
+`.trim().split(/[|\n]/).map(z => { const m=z.match(/^(.+) (de|en) (\w+) ([mfx]) (\d+)$/); return [m[1],{ lang:m[2], genre:m[3], voice:m[4], year:+m[5] }]; }));
 const MODES = {
   normal:{ t:'Welcher Song ist das?', d:'Buzzern, sobald du ihn erkennst.' },
   turbo:{ t:'Turbo', d:'Die Platte läuft 1,5-mal so schnell.', rate:1.5 },
@@ -400,7 +444,7 @@ const MODES = {
   snippet:{ t:'Schnipsel', d:'Du hörst nur zwei Sekunden.', snippet:true },
   glitch:{ t:'Wackelkontakt', d:'Der Ton setzt ständig aus.', glitch:true },
   cover:{ t:'Coverbild', d:'Das Cover wird langsam scharf.', cover:true },
-  artist:{ t:'Wer singt das?', d:'Gesucht ist der Künstler, nicht der Titel.', artist:true },
+  artist:{ t:'Wer ist das?', d:'Gesucht ist der Künstler, nicht der Titel.', artist:true },
   expert:{ t:'Kennerrunde', d:'Vier Songs vom selben Künstler.', same:true }
 };
 const BOTS = { easy:{ n:'Leicht', from:8000, to:17000, p:.5 }, mid:{ n:'Mittel', from:4500, to:12000, p:.7 }, hard:{ n:'Schwer', from:2000, to:7000, p:.9 } };
@@ -408,7 +452,7 @@ const SOUNDS = { horn:'Hupe', bell:'Glocke', laser:'Laser', drum:'Trommel' };
 
 /* ================= Hilfen ================= */
 const $ = s => document.querySelector(s);
-const app=$('#app'), sides=[...document.querySelectorAll('.side')], css=(k,v) => $('#deck').style.setProperty(k,v);
+const app=$('#app'), sides=[...document.querySelectorAll('.side')], css=(k,v) => app.style.setProperty(k,v);
 const el = (tag,cls,...kids) => { const e=document.createElement(tag); if(cls) e.className=cls; e.append(...kids); return e; };
 const icon = n => { const t=document.createElement('template'); t.innerHTML=`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`; return t.content.firstChild; };
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -427,7 +471,7 @@ setInterval(() => {
   const now=performance.now(), dt=now-last; last=now;
   if(paused) return;
   for(const t of [...timers]){
-    if(!timers.includes(t)) continue;
+    if(!timers.includes(t) || t.hold) continue;
     t.at+=dt; t.step?.(Math.min(t.at,t.ms));
     if(t.at>=t.ms && timers.includes(t)){ stop(t); t.done?.(); }
   }
@@ -462,7 +506,7 @@ function parseSongs(results,name){
     const title=cleanTitle(r.trackName), k=norm(title.replace(/\s*\([^)]*\)/g,''))||title;
     if(seen.has(k)) continue;
     seen.add(k);
-    songs.push({ id:r.trackId, title, artist:name, url:r.previewUrl, cover:(r.artworkUrl100||'').replace('100x100','400x400'), store:r.trackViewUrl });
+    songs.push({ id:r.trackId, title, artist:name, g:r.primaryGenreName, url:r.previewUrl, cover:(r.artworkUrl100||'').replace('100x100','400x400'), store:r.trackViewUrl });
     if(songs.length===CFG.songsPerArtist) break;
   }
   return songs;
@@ -567,10 +611,11 @@ const CATALOG = {
 "Wolfgang Petry":[[1074872677,"Verlieben, verloren, vergessen, verzeih'n","AudioPreview221/v4/94/1e/d1/941ed198-c4ef-e9be-8fca-9595197f0a1c/mzaf_2968018787742386680.plus.aac.p.m4a","Music49/v4/43/c9/5f/43c95fb3-af78-2b10-8b77-53011ad3a6c4/886445602807.jpg/400x400bb.jpg"],[1074872657,"Wahnsinn","AudioPreview211/v4/9e/d9/4a/9ed94a7c-3afd-3f6b-f072-5fe81ebb583d/mzaf_9813182977496724141.plus.aac.p.m4a","Music49/v4/43/c9/5f/43c95fb3-af78-2b10-8b77-53011ad3a6c4/886445602807.jpg/400x400bb.jpg"],[1074872662,"Weiß' der Geier","AudioPreview211/v4/2b/8f/c2/2b8fc265-1ff5-bde1-1e82-c933962d2bf3/mzaf_2610292999507166715.plus.aac.p.m4a","Music49/v4/43/c9/5f/43c95fb3-af78-2b10-8b77-53011ad3a6c4/886445602807.jpg/400x400bb.jpg"],[1074872668,"Der Himmel brennt","AudioPreview211/v4/6d/9d/b7/6d9db736-3701-c81b-b510-2bfb183b48f5/mzaf_15919610822177785426.plus.aac.p.m4a","Music49/v4/43/c9/5f/43c95fb3-af78-2b10-8b77-53011ad3a6c4/886445602807.jpg/400x400bb.jpg"],[1074872659,"Ruhrgebiet","AudioPreview221/v4/f1/ee/3b/f1ee3b1f-e93d-e61d-e8f9-d9d66e4236f2/mzaf_2889230509005532724.plus.aac.p.m4a","Music49/v4/43/c9/5f/43c95fb3-af78-2b10-8b77-53011ad3a6c4/886445602807.jpg/400x400bb.jpg"],[280277557,"Bronze, Silber und Gold","AudioPreview115/v4/2a/78/79/2a787994-afd6-4a69-7c00-2b1ba863f6bb/mzaf_9837695222153551947.plus.aac.p.m4a","Music/5f/ab/0b/mzi.lsbapzte.jpg/400x400bb.jpg"],[211408348,"Du bist ein Wunder","AudioPreview221/v4/a7/55/fd/a755fd4a-13ee-84c3-6da0-863daefbc326/mzaf_13607588255017069073.plus.aac.p.m4a","Music124/v4/10/a0/d5/10a0d5d9-b305-4b21-7cdc-1c2ddde31244/4007192629886.jpg/400x400bb.jpg"],[1074872667,"Ganz oder gar nicht","AudioPreview211/v4/da/71/a1/da71a1ca-9e70-9c27-1400-6c68255b370c/mzaf_7811653695058591322.plus.aac.p.m4a","Music49/v4/43/c9/5f/43c95fb3-af78-2b10-8b77-53011ad3a6c4/886445602807.jpg/400x400bb.jpg"]]
 };
 const full = (base,u) => u.startsWith('https:') ? u : base+u;
+const LIB = Object.fromEntries(Object.entries(CATALOG).map(([artist,rows]) => [artist,rows.map(([id,title,a,c]) => ({ id, title, artist, url:full(PRE,a), cover:full(IMG,c), store:'https://music.apple.com/de/song/'+id }))]));
 async function loadArtist(name){
-  const fixed=Object.keys(CATALOG).find(k => norm(k)===norm(name));
-  if(fixed) return CATALOG[fixed].map(([id,title,a,c]) => ({ id, title, artist:fixed, url:full(PRE,a), cover:full(IMG,c), store:'https://music.apple.com/de/song/'+id }));
-  const key='v2:'+norm(name), c=store.get(key,null);
+  const fixed=Object.keys(LIB).find(k => norm(k)===norm(name));
+  if(fixed) return LIB[fixed];
+  const key='v3:'+norm(name), c=store.get(key,null);
   if(c && Date.now()-c.at<7*864e5) return c.songs;
   const d=await jsonp('https://itunes.apple.com/search?'+new URLSearchParams({term:name,media:'music',entity:'song',attribute:'artistTerm',country:'DE',limit:'40'}));
   const songs=parseSongs(d.results,name);
@@ -639,7 +684,7 @@ function showCover(){ if(!img) return; drawCover(400); app.dataset.cover='full';
 let P=[], pool={}, played=new Set(), total=10, round=0, R=null, phase='setup', log=[], gen=0, level='mid', choose=null, setup=null;
 const isBot = p => !!P[p]?.bot;
 const BIG=['loading','ready','announce','listen'];
-function setPhase(p){ phase=p; if(p==='announce'||p==='ready') fit(); app.toggleAttribute('data-big',BIG.includes(p)); if(p==='answer') app.dataset.turn=R.who; else if(p!=='end') delete app.dataset.turn; render(); }
+function setPhase(p){ phase=p; app.toggleAttribute('data-type',typing() && ['answer','between'].includes(p)); if(p==='announce'||p==='ready') fit(); app.toggleAttribute('data-big',BIG.includes(p) || typing() && p==='reveal'); if(p!=='answer') stopVoice(); if(p==='answer') app.dataset.turn=R.who; else if(p!=='end') delete app.dataset.turn; render(); }
 function view(v){ app.dataset.view=v; $('#vSetup').hidden=v!=='setup'; $('#vPlay').hidden=v!=='play'; $('#vEnd').hidden=v!=='end'; $('#bMenu span').textContent=v==='play'?'Pause':'Regeln und Ton'; $('#bMenu use').setAttribute('href',v==='play'?'#i-pause':'#i-menu'); $('#bMenu').setAttribute('aria-label',v==='play'?'Pause':'Menü und Regeln'); scrollTo(0,0); fit(); }
 function say(t,m){ if(t!=null){ $('#title').textContent=t; $('#title').classList.toggle('song',phase==='reveal'); } if(m!=null) $('#msg').textContent=m; }
 function reset(){ gen++; timers=[]; audio.pause(); audio.muted=false; spin(false); delete app.dataset.cover; css('--arm','-6deg'); $('#num').textContent=''; $('#next').hidden=$('#store').hidden=true; $('#cards').replaceChildren(); $('#cards').className=''; }
@@ -657,8 +702,8 @@ async function begin(s,rematch){
     say('Platten werden geholt','0 von '+s.artists.length+' Künstlern'); spin(!calm.matches);
     const got=await Promise.allSettled(s.artists.map((a,i) => loadGently(a,i).finally(() => { n++; if(g===gen) say(null,`${n} von ${s.artists.length} Künstlern`); })));
     if(g!==gen) return;
-    got.forEach((r,i) => { if(r.status==='fulfilled' && r.value.length) pool[s.artists[i]]=r.value; });
-    if(Object.keys(pool).length<4) return fail(blocked ? PREVIEW_HINT : got.some(r => r.status==='rejected') ? 'Apples Suche antwortet gerade nicht. Wählt eine der fertigen Platten dazu, die funktionieren ohne Suche.' : 'Zu wenige dieser Künstler wurden gefunden. Prüfe die Schreibweise.');
+    got.forEach(r => { if(r.status==='fulfilled' && r.value.length) pool[r.value[0].artist]=r.value; });
+    if(!Object.keys(pool).length) return fail(blocked ? PREVIEW_HINT : got.some(r => r.status==='rejected') ? 'Apples Suche antwortet gerade nicht. Wählt eine der fertigen Platten dazu, die funktionieren ohne Suche.' : 'Keiner dieser Künstler wurde gefunden. Prüfe die Schreibweise.');
   }
   spin(false); setPhase('ready'); say('Buzzer testen', P[1].bot?'Drück deinen Buzzer, dann geht es los.':'Drückt beide euren Buzzer, dann geht es los.');
   if(P[1].bot) timer(900,() => ready(1));
@@ -674,7 +719,7 @@ function fail(t){ reset(); view('setup'); phase='setup'; P=[]; buildSides(); ren
 const behind = () => P[0].score===P[1].score ? Math.round(Math.random()) : P[0].score<P[1].score?0:1;
 function prepare(){
   round++; reset(); R=null; P.forEach(p => { p.stake=0; });
-  const specials=Object.keys(MODES).slice(1);
+  const specials=Object.keys(MODES).slice(1).filter(k => !(typing() && k==='expert'));
   if(round===total){
     const a=behind(), stake=p => offer(p,'Finale',`${P[p].name}, wie viel setzt du?`,CFG.stakes.map((v,i) => ({ t:v+' Punkte', d:['Sicher ist sicher','Mit Gefühl','Volles Risiko'][i], v })),v => { P[p].stake=v; if(p===a) stake(1-a); else launch('final'); });
     stake(a);
@@ -694,6 +739,44 @@ function card(i,title,sub){
   const b=el('button','card',el('span','key',String(i+1)),el('span','',el('b','',title),...(sub?[el('small','',sub)]:[])));
   b.type='button'; return b;
 }
+/* Falsche Antworten sollen wehtun: gleiche Sprache, gleiches Genre, ähnliche Stimme und Zeit */
+const GERMAN=/[äöüß]|\b(der|die|das|ich|du|und|nicht|ein|eine|mein|dich|mich|wir|ist|auf|für|mit|im|am|zu|kein|wenn)\b/i;
+function tagOf(artist){
+  if(TAGS[artist]) return TAGS[artist];
+  const s=pool[artist]||[], g=s[0]?.g||'';
+  return { lang:/deutsch|german|schlager/i.test(g) || s.filter(x => GERMAN.test(x.title)).length>=2 ? 'de':'en', genre:/hip|rap/i.test(g)?'rap':/schlager/i.test(g)?'schlager':/rock|metal|punk|alternativ|indie/i.test(g)?'rock':'pop' };
+}
+function similar(artist){
+  const t=tagOf(artist), score=a => { const o=tagOf(a); return (o.lang===t.lang?10:0)+(o.genre===t.genre?5:0)+(t.voice && o.voice===t.voice?2:0)+(Math.abs((o.year||0)-(t.year||0))<=8?1.5:0)+Math.random()*1.6; };
+  return Object.keys({...LIB,...pool}).filter(a => a!==artist).map(a => [score(a),a]).sort((a,b) => b[0]-a[0]).map(x => x[1]);
+}
+function decoys(song,m){
+  const near=similar(song.artist), x=Math.random();
+  // Meist steht ein zweiter Titel desselben Künstlers dabei. Damit das nichts verrät, gibt es auch Paare bei falschen Künstlern.
+  const plan=m.same ? [song.artist,song.artist,song.artist] : m.artist ? near.slice(0,3)
+    : x<.5 ? [song.artist,near[0],near[0]] : x<.7 ? [song.artist,near[0],near[1]] : x<.85 ? [near[0],near[0],near[1]] : near.slice(0,3);
+  const base=t => canon(t.replace(/\s*[\(\[][^)\]]*[\)\]]/g,'').trim()||t), titles=new Set([base(song.title)]), out=[]; // zwei Fassungen desselben Songs wären unfair
+  for(const a of [...plan,...(m.same?[]:near.slice(3))]){
+    if(out.length===3) break;
+    if(m.artist && out.some(o => o.artist===a)) continue;
+    const s=pick((pool[a]||LIB[a]).filter(s => !titles.has(base(s.title))));
+    if(s){ titles.add(base(s.title)); out.push(s); }
+  }
+  return out;
+}
+
+/* Freie Antwort: Tippfehler, Umlaute, Zusätze in Klammern und Artikel sind egal */
+const canon = s => { const c=s.toLowerCase().replace(/ß/g,'ss').replace(/\b(and|und|n)\b|&/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u').replace(/[^a-z0-9]/g,''); return c||s.trim().toLowerCase(); };
+const bare = s => s.replace(/^\s*(the|der|die|das|a|an|ein|eine)\s+/i,'');
+function distance(a,b){ let row=Array.from({length:b.length+1},(_,i) => i); for(let i=1;i<=a.length;i++){ const nxt=[i]; for(let j=1;j<=b.length;j++) nxt[j]=Math.min(row[j]+1,nxt[j-1]+1,row[j-1]+(a[i-1]!==b[j-1])); row=nxt; } return row[b.length]; }
+function matches(guess,target){
+  const short=target.replace(/\s*[\(\[][^)\]]*[\)\]]/g,'').trim(), inner=target.match(/[\(\[]([^)\]]+)/)?.[1];
+  const goals=[target,/[\p{L}\p{N}]/u.test(short)?short:inner||target].flatMap(t => [canon(t),canon(bare(t))]), tries=[canon(guess),canon(bare(guess))];
+  return goals.some(t => tries.some(g => g && t && (g===t || !/^\d+$/.test(t) && t.length>=5 && (distance(g,t)<=Math.min(4,Math.floor(t.length/5)) || g.includes(t) || g.length>=8 && g.length>=t.length*.4 && t.includes(g)))));
+}
+const typing = () => !!setup?.type;
+const goal = () => R.m.artist ? R.song.artist : R.song.title;
+
 function newRound(key){
   const sudden=round>total, final=key==='final'; if(final||!MODES[key]) key='normal';
   let artists=Object.keys(pool).filter(a => pool[a].some(s => !played.has(s.id)));
@@ -703,8 +786,7 @@ function newRound(key){
   const artist=pick(fresh.length?fresh:artists), song=pick(pool[artist].filter(s => !played.has(s.id)));
   played.add(song.id);
   const m=MODES[key];
-  const others=m.same ? shuffle(pool[artist].filter(s => s!==song)).slice(0,3) : shuffle(Object.keys(pool).filter(a => a!==artist)).slice(0,3).map(a => pick(pool[a]));
-  return { key, song, m, sudden, final, options:shuffle([song,...others]), gone:new Set(), wrong:new Set(), tried:new Set(), who:null, risk:false, value:0, elapsed:0, steal:false, winner:null };
+  return { key, song, m, sudden, final, options:shuffle([song,...decoys(song,m)]), tries:[], gone:new Set(), wrong:new Set(), tried:new Set(), who:null, risk:false, value:0, elapsed:0, steal:false, winner:null };
 }
 async function launch(key){
   reset(); const g=gen;
@@ -747,27 +829,29 @@ function listen(){
 }
 
 /* ----- Buzzern, antworten, klauen ----- */
+let buzzedAt=-1e9;
 function buzz(p,human){
   if(paused || human && isBot(p)) return;
   if(phase==='ready') return ready(p);
   if(phase!=='listen' || !R.value || P[p].lock) return;
   timers=[]; audio.pause(); audio.muted=false; spin(false); delete app.dataset.cover;
-  FX[P[p].sound](); navigator.vibrate?.(60);
+  buzzedAt=performance.now(); FX[P[p].sound](); navigator.vibrate?.(60);
   P[p].buzzes++; P[p].time+=R.elapsed;
   ask(p);
 }
 function ask(p){
-  R.who=p; R.tried.add(p); buildAnswers(); setPhase('answer');
+  R.who=p; R.tried.add(p); buildAnswers(); setPhase('answer'); if(typing() && !isBot(p)) $('#guess').focus({preventScroll:true});
   say(null, R.steal ? `${P[p].name} darf für ${Math.round(R.value/2)} Punkte klauen.` : `${P[p].name} nach ${secs(R.elapsed)}, es geht um ${R.value} Punkte.`);
-  let shown=0;
-  const step=at => { const s=Math.max(1,Math.ceil((CFG.answerMs-at)/1000)); css('--f',1-at/CFG.answerMs); if(s!==shown){ if(shown) FX.tick(); shown=s; $('#num').textContent=s; } };
-  step(0); timer(CFG.answerMs,() => miss(null),step);
+  const ms=typing()?CFG.typeMs:CFG.answerMs; let shown=0;
+  const step=at => { const s=Math.max(1,Math.ceil((ms-at)/1000)); css('--f',1-at/ms); if(s!==shown){ if(shown && s<=5) FX.tick(); shown=s; $('#num').textContent=s; const l=$('#left'); if(l) l.textContent=s+' s'; } };
+  step(0); R.clock=timer(ms,() => miss(null),step);
   if(isBot(p)) botThinks(p);
 }
 function botThinks(p){
   const b=BOTS[level], knows=Math.random()<b.p;
   if(!R.steal && knows && Math.random()<.25) timer(700,() => joker(p,'risk'));
   if(!R.steal && !knows && Math.random()<.5) timer(800,() => joker(p,'half'));
+  if(typing()) return timer(between(3000,8000),() => { if(knows) hit(); else miss(null,'Der Computer passt.'); });
   timer(between(1400,3600),() => { const i=R.options.map((_,i) => i).filter(i => !R.gone.has(i)); const w=i.filter(i => R.options[i]!==R.song); answer(knows||!w.length ? R.options.indexOf(R.song) : pick(i)); });
 }
 function answer(i,human){
@@ -783,11 +867,11 @@ function hit(){
   R.winner=p; add(p,pts+bonus); FX.right();
   finishRound(`${pl.name} holt ${pts} Punkte${bonus?` und ${bonus} Serienbonus`:''}.`);
 }
-function miss(i){
+function miss(i,why){
   const p=R.who, o=1-p, pl=P[p];
   timers=[];
   if(i!==null){ R.gone.add(i); R.wrong.add(i); }
-  let m=i===null ? 'Zeit abgelaufen.' : 'Das war falsch.';
+  let m=i===null ? why||'Zeit abgelaufen.' : 'Das war falsch.';
   pl.streak=0; pl.wrong++; FX.wrong();
   if(!R.steal){ const loss=CFG.penalty*(R.risk?2:1)+pl.stake; add(p,-loss); }
   if(R.tried.has(o)) return finishRound(m);
@@ -795,9 +879,11 @@ function miss(i){
   timer(1700,() => { R.steal=true; ask(o); });
 }
 function joker(p,j,human){
+  if(human && performance.now()-buzzedAt<400) return; // Loslassen nach dem Buzzern darf keinen Joker auslösen
   if(paused || human && isBot(p) || !P[p] || P[p].used[j] || !jokerOk(p,j)) return;
   P[p].used[j]=true; FX.joker();
-  if(j==='half') shuffle(R.options.map((_,i) => i).filter(i => R.options[i]!==R.song)).slice(0,2).forEach(i => R.gone.add(i));
+  if(j==='half' && typing()){ R.hint=true; showHint(); $('#guess')?.focus({preventScroll:true}); }
+  else if(j==='half') shuffle(R.options.map((_,i) => i).filter(i => R.options[i]!==R.song)).slice(0,2).forEach(i => R.gone.add(i));
   if(j==='risk'){ R.risk=true; say(null,`Risiko: ${P[p].name} spielt um ${R.value*2} Punkte.`); }
   if(j==='lock') P[1-p].lock=R.elapsed+CFG.lockMs;
   render();
@@ -807,8 +893,9 @@ function add(p,n){ P[p].score+=n; const e=sides[p].querySelector('.pop'); e.text
 
 function finishRound(m){
   timers=[]; R.who=null;
+  document.activeElement?.blur?.(); scrollTo(0,0);
   log.push({ song:R.song, winner:R.winner, time:R.elapsed, scores:P.map(p => p.score) });
-  buildAnswers(); setPhase('reveal'); $('#num').textContent=''; css('--arm','-6deg');
+  R.done=true; buildAnswers(); setPhase('reveal'); $('#num').textContent=''; css('--arm','-6deg');
   say(R.song.title,`${R.song.artist}. ${m}`); showCover();
   if(/^https:\/\//.test(R.song.store||'')){ $('#store').href=R.song.store; $('#store').hidden=false; }
   $('#next').textContent=isOver()?'Zum Ergebnis':'Nächste Platte'; $('#next').hidden=false; $('#next').focus({preventScroll:true});
@@ -873,6 +960,7 @@ function buildSides(){
     const buzzer=el('button','buzzer',el('span','dome','Buzzer',el('kbd','','Taste '+KEYS[p][0]))); buzzer.type='button';
     buzzer.addEventListener('pointerdown',e => { e.preventDefault(); if(phase==='setup'){ wakeAudio(); FX[saved.sounds[p]](); } else buzz(p,true); });
     buzzer.addEventListener('keydown',e => { if((e.key==='Enter'||e.key===' ') && !e.repeat){ e.preventDefault(); if(phase==='setup'){ wakeAudio(); FX[saved.sounds[p]](); } else buzz(p,true); } });
+    buzzer.addEventListener('click',() => { if(typing() && phase==='answer' && R.who===p && !isBot(p)) $('#guess')?.focus({preventScroll:true}); }); // iPad öffnet die Tastatur erst beim Loslassen
     if(phase==='setup'){
       const cfg=el('div','cfg');
       if(p===1){ const d=el('div','',el('span','lab','Gegner')); const r=radios('foe',{ human:'Mensch', bot:'Computer' },saved.bot?'bot':'human',v => { saved.bot=v==='bot'; buildSides(); sides[1].querySelector('[name=foe]:checked').focus(); }); r.setAttribute('aria-label','Gegner'); d.append(r); cfg.append(d); }
@@ -881,7 +969,7 @@ function buildSides(){
       const d=el('div','',el('span','lab','Buzzer-Sound')), r=radios('snd'+p,SOUNDS,saved.sounds[p],v => { saved.sounds[p]=v; wakeAudio(); FX[v](); }); r.classList.add('two'); r.setAttribute('aria-label','Buzzer-Sound'); d.append(r); cfg.append(d);
       s.replaceChildren(cfg,buzzer); return;
     }
-    const jk=el('div','jokers',...Object.entries(JOKERS).map(([j,[t,ic]]) => { const b=el('button','',icon(ic),t); b.type='button'; b.dataset.j=j; b.title='Taste '+KEYS[p][1][j]; b.setAttribute('aria-label','Joker '+t); b.onclick=() => joker(p,j,true); return b; }));
+    const jk=el('div','jokers',...Object.entries(JOKERS).map(([j,[t,ic]]) => { const b=el('button','',icon(ic),t); b.type='button'; b.dataset.j=j; if(j==='half' && typing()) b.lastChild.data='Tipp'; b.title='Taste '+KEYS[p][1][j]; b.setAttribute('aria-label','Joker '+b.textContent); b.onclick=() => joker(p,j,true); return b; }));
     s.replaceChildren(el('div','who',el('div','name',P[p].name),el('div','score','0'),el('div','note'),el('div','pop')),buzzer,jk);
   });
 }
@@ -903,14 +991,66 @@ function render(){
   const n=Math.max(total,round);
   $('#pips').replaceChildren(...Array.from({length:n},(_,i) => el('i', log[i] ? 'w'+(log[i].winner??'n') : i===round-1 ? 'now' : '')));
   $('#pips').setAttribute('aria-label',round>total ? 'Stechen' : `Runde ${round} von ${total}`);
-  if(['answer','between','reveal'].includes(phase)) [...$('#cards').children].forEach((b,i) => {
+  if(typing()) syncForm();
+  else if(['answer','between','reveal'].includes(phase)) [...$('#cards').children].forEach((b,i) => {
     const right=phase==='reveal' && R.options[i]===R.song, wrong=R.wrong.has(i), key=b.querySelector('.key');
     b.disabled=phase!=='answer' || R.gone.has(i) || isBot(R.who);
     b.classList.toggle('gone',!right && (R.gone.has(i) || phase==='reveal')); b.classList.toggle('wrong',wrong); b.classList.toggle('right',right);
     if(right && !key.dataset.s){ key.dataset.s=1; key.replaceChildren(icon('ok')); } else if(wrong && !key.dataset.s){ key.dataset.s=1; key.replaceChildren(icon('no')); }
   });
 }
+/* ----- Freie Antwort: tippen oder sprechen ----- */
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+let voice=null;
+function stopVoice(){ const v=voice; voice=null; if(R?.clock) R.clock.hold=false; try{ v?.abort(); }catch{} $('#mic')?.classList.remove('on'); }
+function startVoice(){
+  if(voice) return stopVoice();
+  const v=voice=new Speech(), btn=$('#mic'), clock=R.clock, note=t => { const n=$('#tell'); if(n) n.textContent=t; };
+  v.lang=tagOf(R.song.artist).lang==='de'?'de-DE':'en-US'; v.interimResults=true; v.maxAlternatives=5;
+  // Solange der Browser nach dem Mikrofon fragt, läuft die Zeit nicht (höchstens 10 Sekunden)
+  clock.hold=true; const go=() => { clock.hold=false; }; setTimeout(go,10000);
+  btn.classList.add('on'); note('Gleich geht es los');
+  v.onstart=v.onaudiostart=() => { go(); if(voice===v) note('Ich höre zu, sag '+(R.m.artist?'den Künstler':'den Titel')); };
+  v.onresult=e => {
+    if(voice!==v || phase!=='answer' || paused) return;
+    const last=e.results[e.results.length-1], said=[...last].map(a => a.transcript.trim());
+    $('#guess').value=said[0]; if(said.some(t => matches(t,goal()))) return hit();
+    if(last.isFinal) tryGuess(said[0]);
+  };
+  v.onerror=e => { go(); if(voice===v) note(e.error==='no-speech' ? 'Nichts gehört. Tipp noch einmal auf Sprechen.' : e.error==='aborted' ? '' : 'Sprechen geht hier nicht. Tippe ins Feld und nimm die Mikrofon-Taste der Tastatur.'); };
+  v.onend=() => { go(); if(voice===v){ voice=null; btn.classList.remove('on'); } };
+  try{ v.start(); }catch{ go(); stopVoice(); }
+}
+function tryGuess(t){
+  if(paused || phase!=='answer' || isBot(R.who) || !t.trim()) return;
+  if(matches(t,goal())) return hit();
+  R.tries.push(t.trim()); const f=$('#guess'); f.value=''; f.classList.remove('no'); void f.offsetWidth; f.classList.add('no');
+  $('#tell').textContent=`„${t.trim()}“ ist es nicht. Weiter raten!`;
+}
+function showHint(){ const n=$('#hint'); if(n) n.textContent=R.hint ? goal().replace(/[\p{L}\p{N}]+/gu,w => w[0]+'·'.repeat(w.length-1)) : ''; }
+function syncForm(){
+  const f=$('#guess'); if(!f) return;
+  const on=phase==='answer' && !isBot(R.who);
+  f.readOnly=!on; $('#okBtn').disabled=$('#pass').disabled=!on; if($('#mic')) $('#mic').disabled=!on;
+}
+function buildForm(){
+  if(phase==='reveal' || R.winner!==null || R.done){ $('#cards').replaceChildren(); return; }
+  if(!$('#guess')){
+    const f=el('form','write'), i=el('input'), ok=el('button','btn','Prüfen'), pass=el('button','btn sec','Weiß nicht');
+    i.type='text'; i.id='guess'; i.autocomplete='off'; i.spellcheck=false; i.maxLength=80; i.setAttribute('autocorrect','off'); i.setAttribute('autocapitalize','off'); i.setAttribute('enterkeyhint','done');
+    ok.id='okBtn'; pass.id='pass'; pass.type='button'; pass.onclick=() => { if(phase==='answer' && !paused && !isBot(R.who)) miss(null,'Keine Antwort.'); };
+    const row=el('div','row',ok); if(Speech){ const m=el('button','btn mic',icon('mic'),'Sprechen'); m.id='mic'; m.type='button'; m.onclick=() => { if(phase==='answer' && !paused) startVoice(); }; row.append(m); } row.append(pass);
+    const left=el('span','left'); left.id='left'; const hint=el('p','hint'); hint.id='hint'; const tell=el('p','tell'); tell.id='tell'; tell.setAttribute('aria-live','polite');
+    f.append(el('div','line',i,left),el('div','bar',el('i')),hint,row,tell);
+    f.onsubmit=e => { e.preventDefault(); stopVoice(); tryGuess(i.value); i.focus({preventScroll:true}); };
+    $('#cards').className='free'; $('#cards').replaceChildren(f);
+  }
+  const g=$('#guess'); g.value=''; g.placeholder=R.m.artist?'Wie heißt der Künstler?':'Wie heißt der Song?'; g.setAttribute('aria-label',g.placeholder);
+  $('#tell').textContent=R.tries.length?'Schon falsch: '+R.tries.slice(-3).join(', '):''; showHint();
+  if(!isBot(R.who)) g.focus({preventScroll:true});
+}
 function buildAnswers(){
+  if(typing()) return buildForm();
   if($('#cards').children.length===4) return;
   $('#cards').className='';
   $('#cards').replaceChildren(...R.options.map((o,i) => { const b=card(i,R.m.artist?o.artist:o.title,R.m.artist||R.m.same?'':o.artist); b.onclick=() => answer(i,true); return b; }));
@@ -926,6 +1066,8 @@ const cats = () => [...document.querySelectorAll('[name=cat]:checked')].map(i =>
 const syncCats = () => { $('#customWrap').hidden=!cats().includes('Eigene'); };
 $('#crate').onchange=syncCats; $('#custom').value=saved.custom; syncCats();
 { const r=radios('len',{ 5:'5', 10:'10', 15:'15' },saved.len,v => { saved.len=+v; }); $('#lens').append(...r.children); }
+const lead=() => { $('#lead').textContent=saved.type ? `Wer den Song erkennt, buzzert und tippt oder sagt den Titel. Dafür habt ihr ${CFG.typeMs/1000} Sekunden.` : `Wer den Song erkennt, buzzert und hat ${CFG.answerMs/1000} Sekunden, um aus vier Songs den richtigen zu wählen.`; };
+{ const r=radios('type',{ pick:'Auswählen', free:'Frei antworten' },saved.type?'free':'pick',v => { saved.type=v==='free'; lead(); }); $('#types').append(...r.children); lead(); }
 buildSides();
 
 $('#vSetup').onsubmit=e => {
@@ -937,10 +1079,9 @@ $('#vSetup').onsubmit=e => {
   // Reihum aus jeder gewählten Platte ziehen, damit alle vorkommen
   const piles=CATS.filter(c => sel.includes(c.n)).map(c => shuffle(c.custom?own:c.a)), seen=new Set(), artists=[];
   while(artists.length<CFG.artistsPerGame && piles.some(x => x.length)) for(const x of piles){ const a=x.pop(); if(a && !seen.has(norm(a)) && artists.length<CFG.artistsPerGame){ seen.add(norm(a)); artists.push(a); } }
-  if(artists.length<4) return bad('Mit weniger als 4 Künstlern gibt es keine vier Antworten. Ergänzt noch welche.',$('#custom'));
   saved.cats=sel; saved.custom=$('#custom').value; store.set('setup',saved);
   let names=[0,1].map(i => saved.names[i].trim()||'Spieler '+(i+1)); if(saved.bot) names[1]='Computer'; else if(names[0].toLowerCase()===names[1].toLowerCase()) names[1]+=' 2';
-  unlock(); begin({ names, sounds:[...saved.sounds], bot:saved.bot, level:saved.level, len:saved.len, artists });
+  unlock(); begin({ names, sounds:[...saved.sounds], bot:saved.bot, level:saved.level, len:saved.len, type:!!saved.type, artists });
 };
 function toSetup(){ reset(); P=[]; R=null; phase='setup'; delete app.dataset.turn; app.removeAttribute('data-big'); view('setup'); buildSides(); render(); }
 
@@ -977,7 +1118,7 @@ $('#again').onclick=() => { unlock(); begin(setup,true); };
 $('#fresh').onclick=toSetup;
 addEventListener('keydown',e => {
   if(!inGame() || paused || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-  const k=e.key.toUpperCase();
+  const k=e.key.toUpperCase(); if(k!=='ESCAPE' && e.target.matches?.('input,textarea')) return;
   if(k==='ESCAPE'){ e.preventDefault(); return openMenu(); }
   if(/^[1-4]$/.test(k)){ if(phase==='pick'){ if(!isBot(+app.dataset.turn)) choose?.(+k-1); } else answer(+k-1,true); return; }
   KEYS.forEach(([b,js],p) => { if(k===b) buzz(p,true); for(const j in js) if(k===js[j]) joker(p,j,true); });
